@@ -1,0 +1,108 @@
+:root {
+  --primary: #6D0000;
+  --primary-hover: #500000;
+  --secondary: #9D2D2D;
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #f8f9fa;
+  --text-primary: #202124;
+  --text-secondary: #70757a;
+  --text-link: #1a0dab;
+  --border: #dfe1e5;
+  --border-hover: rgba(223,225,229,0);
+  --shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
+  --font-family: 'Google Sans', arial, sans-serif;
+}
+
+@font-face {
+  font-family: 'Google Sans';
+  src: url('https://fonts.gstatic.com/s/googlesans/v31/4UaGrENHsxJlGDuGo1OIlL3Kwp5eKQtGBlc.woff2') format('woff2');
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+input {
+  font-family: inherit;
+  outline: none;
+}
+
+.google-button {
+  background-color: #f8f9fa;
+  border: 1px solid #f8f9fa;
+  border-radius: 4px;
+  color: #3c4043;
+  font-family: arial,sans-serif;
+  font-size: 14px;
+  margin: 11px 4px;
+  padding: 0 16px;
+  line-height: 27px;
+  height: 36px;
+  min-width: 54px;
+  text-align: center;
+}
+
+.google-button:hover {
+  box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+  background-image: -webkit-linear-gradient(top,#f8f8f8,#f1f1f1);
+  background-color: #f8f8f8;
+  border: 1px solid #c6c6c6;
+  color: #222;
+}
+
+.search-pill {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  height: 46px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  background-color: white;
+  transition: box-shadow 0.2s;
+  width: 100%;
+  max-width: 584px;
+}
+
+.search-pill:hover, .search-pill:focus-within {
+  box-shadow: var(--shadow);
+  border-color: var(--border-hover);
+}
+
+.apps-menu-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 8px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.apps-menu-item:hover {
+  background-color: #f1f3f4;
+}
