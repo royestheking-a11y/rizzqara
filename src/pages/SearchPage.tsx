@@ -454,7 +454,9 @@ const SearchPage: React.FC = () => {
             <div className="search-results-header-container">
               {/* Mobile Left Settings Icon */}
               <div className="mobile-only-settings">
-                <Settings size={20} color="#5f6368" style={{ cursor: 'pointer' }} />
+                <Link to="/settings" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'inherit' }}>
+                  <Settings size={20} color="#5f6368" style={{ cursor: 'pointer' }} />
+                </Link>
               </div>
 
               {/* Logo Wrapper */}
@@ -568,7 +570,9 @@ const SearchPage: React.FC = () => {
               {/* Action Buttons */}
               <div className="search-actions-wrapper">
                 <div className="desktop-only-settings">
-                  <Settings size={20} color="#5f6368" style={{ cursor: 'pointer' }} />
+                  <Link to="/settings" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'inherit' }}>
+                    <Settings size={20} color="#5f6368" style={{ cursor: 'pointer' }} />
+                  </Link>
                 </div>
                 <AppsMenu />
                 <ProfileMenu />
