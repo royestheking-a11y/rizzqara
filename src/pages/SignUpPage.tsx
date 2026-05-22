@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 const logo = '/rizqara.png';
 import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowLeft } from 'lucide-react';
 import { updateSEO } from '../utils/seo';
 
 const SignUpPage: React.FC = () => {
@@ -49,27 +50,33 @@ const SignUpPage: React.FC = () => {
   };
 
   return (
-    <div style={{ 
-      height: '100vh', 
-      display: 'flex', 
-      alignItems: 'center', 
-      justifyContent: 'center', 
-      backgroundColor: '#f8f9fa',
-      position: 'relative'
-    }}>
+    <div className="auth-page-wrapper">
       <motion.div 
         initial={{ opacity: 0, x: 20 }}
         animate={{ opacity: 1, x: 0 }}
-        style={{
-          width: '750px',
-          padding: '48px 40px',
-          backgroundColor: 'white',
-          border: '1px solid #dadce0',
-          borderRadius: '8px',
-          display: 'flex',
-          gap: '40px'
-        }}
+        className="signup-card-container"
       >
+        {/* Back to Home Link */}
+        <Link 
+          to="/" 
+          style={{ 
+            position: 'absolute', 
+            top: '20px', 
+            left: '20px', 
+            color: '#5f6368', 
+            display: 'flex', 
+            alignItems: 'center', 
+            gap: '6px', 
+            textDecoration: 'none',
+            fontSize: '14px',
+            fontWeight: '500'
+          }}
+          onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--primary)')}
+          onMouseLeave={(e) => (e.currentTarget.style.color = '#5f6368')}
+        >
+          <ArrowLeft size={16} /> Back
+        </Link>
+
         <div style={{ flex: 1 }}>
           <img src={logo} alt="Rizqara" style={{ height: '100px', marginBottom: '0' }} fetchPriority="high" decoding="async" />
           <h1 style={{ fontSize: '24px', fontWeight: '400', marginBottom: '8px' }}>Create your Rizqara Account</h1>
@@ -137,7 +144,7 @@ const SignUpPage: React.FC = () => {
           </form>
         </div>
 
-        <div style={{ flex: 0.8, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
+        <div className="signup-graphic-column">
           <div style={{ width: '244px', height: '244px', borderRadius: '50%', backgroundColor: '#f8f9fa', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px' }}>
             <div style={{ width: '150px', height: '150px', backgroundColor: 'var(--primary)', opacity: 0.1, borderRadius: '50%' }}></div>
           </div>

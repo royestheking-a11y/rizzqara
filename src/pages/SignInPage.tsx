@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 const logo = '/rizqara.png';
 import { motion } from 'framer-motion';
+import { ArrowLeft } from 'lucide-react';
 import { updateSEO } from '../utils/seo';
 
 const SignInPage: React.FC = () => {
@@ -45,27 +46,33 @@ const SignInPage: React.FC = () => {
   };
 
   return (
-    <div style={{ 
-      height: '100vh', 
-      display: 'flex', 
-      alignItems: 'center', 
-      justifyContent: 'center', 
-      backgroundColor: '#f8f9fa' 
-    }}>
+    <div className="auth-page-wrapper">
       <motion.div 
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
-        style={{
-          width: '450px',
-          padding: '48px 40px 36px',
-          backgroundColor: 'white',
-          border: '1px solid #dadce0',
-          borderRadius: '8px',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center'
-        }}
+        className="signin-card-container"
       >
+        {/* Back to Home Link */}
+        <Link 
+          to="/" 
+          style={{ 
+            position: 'absolute', 
+            top: '20px', 
+            left: '20px', 
+            color: '#5f6368', 
+            display: 'flex', 
+            alignItems: 'center', 
+            gap: '6px', 
+            textDecoration: 'none',
+            fontSize: '14px',
+            fontWeight: '500'
+          }}
+          onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--primary)')}
+          onMouseLeave={(e) => (e.currentTarget.style.color = '#5f6368')}
+        >
+          <ArrowLeft size={16} /> Back
+        </Link>
+
         <img src={logo} alt="Rizqara" style={{ height: '100px', marginBottom: '0' }} fetchPriority="high" decoding="async" />
         <h1 style={{ fontSize: '24px', fontWeight: '400', marginBottom: '8px' }}>Sign in</h1>
         <p style={{ marginBottom: '40px', fontSize: '16px' }}>Use your Rizqara Account</p>
