@@ -106,3 +106,121 @@ input {
 .apps-menu-item:hover {
   background-color: #f1f3f4;
 }
+
+/* ----------------------------------------------------
+   RIZQARA SEARCH RESULT RESPONSIVENESS
+   ---------------------------------------------------- */
+
+.search-results-header-row {
+  display: flex;
+  align-items: center;
+  padding: 0 30px;
+  margin-bottom: 20px;
+  gap: 20px;
+}
+
+.search-results-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-left: auto;
+}
+
+@media (max-width: 768px) {
+  .search-results-header-row {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 15px;
+    gap: 12px;
+  }
+  
+  .search-results-header-row img {
+    align-self: center;
+    margin-bottom: 4px;
+  }
+  
+  .search-results-header-actions {
+    margin-left: 0;
+    justify-content: center;
+    order: 3;
+  }
+}
+
+.search-results-tabs-container {
+  display: flex;
+  padding: 0 160px;
+  gap: 20px;
+  font-size: 14px;
+  color: #5f6368;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .search-results-tabs-container {
+    padding: 0 20px;
+    justify-content: center;
+    gap: 15px;
+  }
+}
+
+.search-results-main-area {
+  flex: 1;
+  padding: 20px 160px;
+  display: flex;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .search-results-main-area {
+    padding: 20px;
+    gap: 30px;
+  }
+}
+
+.search-results-knowledge-card {
+  flex: 0 0 368px;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  padding: 24px;
+  align-self: flex-start;
+  background-color: white;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+@media (max-width: 900px) {
+  .search-results-knowledge-card {
+    flex: 1 1 100%;
+    max-width: 100%;
+    margin-top: 10px;
+  }
+}
+
+.search-results-footer-section {
+  padding: 15px 160px;
+  color: #70757a;
+  font-size: 14px;
+}
+
+.search-results-footer-links {
+  padding: 15px 160px;
+  display: flex;
+  gap: 25px;
+  color: #70757a;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .search-results-footer-section {
+    padding: 15px 20px;
+    text-align: center;
+  }
+  
+  .search-results-footer-links {
+    padding: 15px 20px;
+    justify-content: center;
+    gap: 15px;
+  }
+}
+

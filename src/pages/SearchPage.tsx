@@ -459,7 +459,7 @@ const SearchPage: React.FC = () => {
             backgroundColor: 'white',
             zIndex: 100
           }}>
-            <div style={{ display: 'flex', alignItems: 'center', padding: '0 30px', marginBottom: '20px', gap: '20px' }}>
+            <div className="search-results-header-row">
               <img 
                 src={logo} 
                 alt="Rizqara" 
@@ -566,7 +566,7 @@ const SearchPage: React.FC = () => {
               </div>
 
               {/* Action Buttons */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '15px', marginLeft: 'auto' }}>
+              <div className="search-results-header-actions">
                 <Settings size={20} color="#5f6368" style={{ cursor: 'pointer' }} />
                 <AppsMenu />
                 <ProfileMenu />
@@ -574,7 +574,7 @@ const SearchPage: React.FC = () => {
             </div>
 
             {/* Navigation Tabs */}
-            <div style={{ display: 'flex', padding: '0 160px', gap: '20px', fontSize: '14px', color: '#5f6368', flexWrap: 'wrap' }}>
+            <div className="search-results-tabs-container">
               <div 
                 onClick={() => setActiveTab('All')}
                 style={{ 
@@ -642,7 +642,7 @@ const SearchPage: React.FC = () => {
           </header>
 
           {/* Results Area */}
-          <main style={{ flex: 1, padding: '20px 160px', display: 'flex', gap: '60px', flexWrap: 'wrap' }}>
+          <main className="search-results-main-area">
             
             {/* ------------------ TAB: ALL (WEB RESULTS) ------------------ */}
             {activeTab === 'All' && (
@@ -1065,16 +1065,7 @@ const SearchPage: React.FC = () => {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.4 }}
-                style={{ 
-                  width: '360px', 
-                  flexShrink: 0,
-                  border: '1px solid #dfe1e5',
-                  borderRadius: '16px',
-                  padding: '24px',
-                  backgroundColor: 'white',
-                  alignSelf: 'flex-start',
-                  boxShadow: '0 2px 8px rgba(0,0,0,0.04)'
-                }}
+                className="search-results-knowledge-card"
               >
                 {/* Header */}
                 <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '16px' }}>
@@ -1163,10 +1154,10 @@ const SearchPage: React.FC = () => {
 
           {/* Results Footer */}
           <footer style={{ backgroundColor: '#f2f2f2', borderTop: '1px solid #dadce0', marginTop: 'auto' }}>
-            <div style={{ padding: '15px 160px', color: '#70757a', fontSize: '14px', borderBottom: '1px solid #dadce0' }}>
+            <div className="search-results-footer-section" style={{ borderBottom: '1px solid #dadce0' }}>
               Bangladesh • Based on your past activity - Update location
             </div>
-            <div style={{ padding: '15px 160px', display: 'flex', gap: '25px', color: '#70757a', fontSize: '14px' }}>
+            <div className="search-results-footer-links">
               <Link to="/help" style={{ color: '#70757a' }}>Help</Link>
               <Link to="/feedback" style={{ color: '#70757a' }}>Send feedback</Link>
               <Link to="/privacy" style={{ color: '#70757a' }}>Privacy</Link>
