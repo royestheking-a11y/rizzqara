@@ -452,29 +452,35 @@ const SearchPage: React.FC = () => {
         <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
           {/* Header */}
           <header style={{ 
-            padding: '20px 0 0', 
-            borderBottom: '1px solid #ebebeb',
             position: 'sticky',
             top: 0,
             backgroundColor: 'white',
             zIndex: 100
           }}>
-            <div className="search-results-header-row">
-              <img 
-                src={logo} 
-                alt="Rizqara" 
-                onClick={() => {
-                  setIsSearched(false);
-                  setQuery('');
-                  setSearchQuery('');
-                }}
-                style={{ width: '120px', cursor: 'pointer', objectFit: 'contain' }} 
-                fetchPriority="high"
-                decoding="async"
-              />
-              
+            <div className="search-results-header-container">
+              {/* Mobile Left Settings Icon */}
+              <div className="mobile-only-settings">
+                <Settings size={20} color="#5f6368" style={{ cursor: 'pointer' }} />
+              </div>
+
+              {/* Logo Wrapper */}
+              <div className="search-logo-wrapper">
+                <img 
+                  src={logo} 
+                  alt="Rizqara" 
+                  onClick={() => {
+                    setIsSearched(false);
+                    setQuery('');
+                    setSearchQuery('');
+                  }}
+                  style={{ width: '120px', cursor: 'pointer', objectFit: 'contain', display: 'block' }} 
+                  fetchPriority="high"
+                  decoding="async"
+                />
+              </div>
+
               {/* Active Search Pill */}
-              <div style={{ flex: 1, maxWidth: '690px', position: 'relative' }}>
+              <div className="search-input-wrapper" style={{ position: 'relative' }}>
                 <form onSubmit={(e) => handleSearch(e)} style={{ display: 'flex', width: '100%' }}>
                   <div className="search-pill" style={{ 
                     height: '44px', 
@@ -566,8 +572,10 @@ const SearchPage: React.FC = () => {
               </div>
 
               {/* Action Buttons */}
-              <div className="search-results-header-actions">
-                <Settings size={20} color="#5f6368" style={{ cursor: 'pointer' }} />
+              <div className="search-actions-wrapper">
+                <div className="desktop-only-settings">
+                  <Settings size={20} color="#5f6368" style={{ cursor: 'pointer' }} />
+                </div>
                 <AppsMenu />
                 <ProfileMenu />
               </div>
@@ -646,7 +654,7 @@ const SearchPage: React.FC = () => {
             
             {/* ------------------ TAB: ALL (WEB RESULTS) ------------------ */}
             {activeTab === 'All' && (
-              <div style={{ flex: 1, maxWidth: '652px', minWidth: '320px' }}>
+              <div style={{ flex: 1, maxWidth: '652px', minWidth: '0', width: '100%' }}>
                 <div style={{ color: '#70757a', fontSize: '14px', marginBottom: '24px' }}>
                   About {searchCount} results ({searchTime} seconds) 
                 </div>
@@ -880,7 +888,7 @@ const SearchPage: React.FC = () => {
                 
                 <div style={{ 
                   display: 'grid', 
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', 
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', 
                   gap: '24px',
                   width: '100%'
                 }}>
@@ -950,20 +958,11 @@ const SearchPage: React.FC = () => {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: i * 0.08 }}
                       onClick={() => setPlayingVideo(vid)}
-                      style={{
-                        display: 'flex',
-                        gap: '20px',
-                        padding: '16px',
-                        border: '1px solid #dfe1e5',
-                        borderRadius: '12px',
-                        cursor: 'pointer',
-                        backgroundColor: 'white',
-                        transition: 'box-shadow 0.2s',
-                      }}
+                      className="video-result-item"
                       onMouseEnter={(e) => (e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.08)')}
                       onMouseLeave={(e) => (e.currentTarget.style.boxShadow = 'none')}
                     >
-                      <div style={{ position: 'relative', width: '220px', height: '124px', flexShrink: 0, borderRadius: '8px', overflow: 'hidden' }}>
+                      <div className="video-thumbnail-container">
                         <img src={vid.thumbnail} alt={vid.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                         <div style={{ 
                           position: 'absolute', 
@@ -1023,12 +1022,7 @@ const SearchPage: React.FC = () => {
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: i * 0.08 }}
-                      style={{
-                        display: 'flex',
-                        gap: '20px',
-                        paddingBottom: '24px',
-                        borderBottom: '1px solid #f1f3f4'
-                      }}
+                      className="news-result-item"
                     >
                       <div style={{ flex: 1 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#5f6368', marginBottom: '6px' }}>
@@ -1050,7 +1044,7 @@ const SearchPage: React.FC = () => {
                         <p style={{ fontSize: '14px', color: '#4d5156', lineHeight: '1.5' }}>{news.desc}</p>
                       </div>
 
-                      <div style={{ width: '90px', height: '90px', flexShrink: 0, borderRadius: '8px', overflow: 'hidden' }}>
+                      <div className="news-thumbnail-container">
                         <img src={news.thumbnail} alt={news.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                       </div>
                     </motion.div>
