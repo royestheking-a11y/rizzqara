@@ -450,13 +450,7 @@ const SearchPage: React.FC = () => {
           ---------------------------------------------------- */}
       {isSearched ? (
         <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
-          {/* Header */}
-          <header style={{ 
-            position: 'sticky',
-            top: 0,
-            backgroundColor: 'white',
-            zIndex: 100
-          }}>
+          <header className="search-header-main-wrapper">
             <div className="search-results-header-container">
               {/* Mobile Left Settings Icon */}
               <div className="mobile-only-settings">

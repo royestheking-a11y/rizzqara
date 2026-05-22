@@ -47,7 +47,8 @@ const ProfileMenu: React.FC = () => {
           fontWeight: '500',
           cursor: 'pointer',
           boxShadow: '0 2px 4px rgba(109, 0, 0, 0.2)',
-          transition: 'all 0.2s ease'
+          transition: 'all 0.2s ease',
+          whiteSpace: 'nowrap'
         }}
         onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--primary-hover)'}
         onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'var(--primary)'}
