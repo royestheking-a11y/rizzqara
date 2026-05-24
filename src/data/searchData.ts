@@ -331,6 +331,206 @@ export const searchItems: SearchResult[] = [
     category: "Tech",
     keywords: ["velvii", "velvii dating", "dating app", "match singles", "online dating web app", "find dates"],
     desc: "Velvii is a secure, premium online dating and social matching web application. Featuring verified user profiles, matching algorithms, interactive safe-video calling, and real-time chat. Find meaningful connections safely in your city."
+  },
+  // Rizqara Healthcare
+  {
+    id: "rizqara-healthcare",
+    title: "Rizqara Healthcare | Smart Digital Medical & Patient Services",
+    url: "https://www.facebook.com/rizqarahealthcare/",
+    breadcrumb: "https://www.facebook.com > rizqarahealthcare",
+    category: "Healthcare",
+    keywords: ["rizqara healthcare", "healthcare", "medical", "doctor", "health services", "medicine", "rizqara group"],
+    desc: "Rizqara Healthcare is a state-of-the-art medical services wing under Rizqara Group, dedicated to bringing modern telehealth, automated prescription analysis, patient care management, and swift healthcare delivery solutions to families."
+  },
+  // Rizqara Extraction
+  {
+    id: "rizqara-extraction",
+    title: "Rizqara Extraction | Professional Lead Intelligence Tool for Google Maps",
+    url: "https://rizqaraextraction.vercel.app/",
+    breadcrumb: "https://rizqaraextraction.vercel.app",
+    category: "Tech",
+    keywords: ["rizqara extraction", "extraction", "lead intelligence", "google maps", "scraper", "lead scoring", "email finder", "social media detector", "ai insights", "excel export", "chrome extension"],
+    desc: "Rizqara Extraction is a premium lead intelligence tool for Google Maps consisting of a Chrome Extension + Node.js. Extract rich metadata with features like Lead Scoring, Email Finder, Social Media Detector, AI Insights, and Excel Export."
+  },
+  // The Higher Academy of Symbols
+  {
+    id: "symbols-academy",
+    title: "The Higher Academy of Symbols | Center for Semiotics & Cryptography",
+    url: "https://symbolsacademy.vercel.app/",
+    breadcrumb: "https://symbolsacademy.vercel.app",
+    category: "Client",
+    keywords: ["the higher academy of symbols", "symbols academy", "semiotics", "cryptography", "scientific research", "arab world symbolism", "educational institution"],
+    desc: "The Higher Academy of Symbols is a smart educational institution focused on rigorous scientific research. It is dedicated to being the primary reference in the Arab world for the study of symbolism, semiotics, and cryptography."
+  },
+  // Pengu Inc (AI Software Company)
+  {
+    id: "pengu-inc",
+    title: "Pengu Inc | AI-Agent Managed Software Development Company",
+    url: "https://penguinc.vercel.app/",
+    breadcrumb: "https://penguinc.vercel.app",
+    category: "Tech",
+    keywords: ["pengu inc", "pengu software", "ai agents", "software company", "managed by ai", "ai software company", "penguinc"],
+    desc: "Pengu Inc is a futuristic AI software company entirely managed by intelligent AI agents. We deliver high-end digital products, microservice architectures, and robust automation pipelines using autonomous workflows."
+  },
+  // Pengu AI (Student Assistant)
+  {
+    id: "pengu-ai",
+    title: "Pengu AI | Advanced AI Assistant for Students & Creators",
+    url: "https://penguaii.vercel.app/",
+    breadcrumb: "https://penguaii.vercel.app",
+    category: "Tech",
+    keywords: ["pengu ai", "penguai", "ai for students", "study companion", "homework helper", "ai homework"],
+    desc: "Pengu AI is an intelligent assistant built for everyone, specifically optimized for students. Get homework guidance, complex engineering explanations, customized lesson plans, and smart research assistance."
+  },
+  // Aurangzeb Sunny Portfolio (V1)
+  {
+    id: "aurangzeb-portfolio-1",
+    title: "Aurangzeb Sunny Portfolio — High-End Developer Experience (V1)",
+    url: "https://aurangzebsunny.vercel.app/",
+    breadcrumb: "https://aurangzebsunny.vercel.app",
+    category: "Portfolio",
+    keywords: ["aurangzeb sunny", "sunny portfolio", "full stack developer", "next js engineer", "aurangzebsunny"],
+    desc: "The official high-end portfolio of Aurangzeb Sunny. Spotlighting premium software design, responsive web interfaces, advanced automation pipelines, and custom AI tooling benchmarks."
+  },
+  // Aurangzeb Sunny Portfolio (V2)
+  {
+    id: "aurangzeb-portfolio-2",
+    title: "Aurangzeb Sunny Portfolio — Professional Developer & Systems Architect (V2)",
+    url: "https://aurangzebsunnyy.vercel.app/",
+    breadcrumb: "https://aurangzebsunnyy.vercel.app",
+    category: "Portfolio",
+    keywords: ["aurangzeb sunny v2", "sunny portfolio y", "software architect", "aurangzebsunnyy"],
+    desc: "An alternative interactive showcase of Aurangzeb Sunny's software systems, showcasing custom client dashboards, automated web integrations, and production-scale SaaS deployment experiences."
+  },
+  // Aurangzeb Sunny GitHub
+  {
+    id: "aurangzeb-sunny-github",
+    title: "Aurangzeb Sunny (royestheking-a11y) · GitHub",
+    url: "https://github.com/royestheking-a11y",
+    breadcrumb: "https://github.com > royestheking-a11y",
+    category: "Social",
+    keywords: ["aurangzeb sunny github", "sunny github", "royestheking", "royestheking-a11y", "aurangzeb github"],
+    desc: "Follow Aurangzeb Sunny (royestheking-a11y) on GitHub. View public code repositories, full-stack Next.js dashboards, Chrome extensions, automation algorithms, and contributions to modern software systems."
+  },
+  // Rizqara Tech GitHub Official
+  {
+    id: "rizqara-tech-github-official",
+    title: "Rizqara Tech (rizqaratech) · GitHub",
+    url: "https://github.com/rizqaratech",
+    breadcrumb: "https://github.com > rizqaratech",
+    category: "Tech",
+    keywords: ["rizqara tech github", "rizqara github", "rizqaratech github"],
+    desc: "The official corporate organization for Rizqara Tech on GitHub. Access premium open-source repositories, automated administrative systems, and API integration SDKs."
+  },
+  // Rizqara Tech Workspace Github
+  {
+    id: "rizqara-tech-projects-github-workspace",
+    title: "Rizqara Tech Projects Workspace (royestheking-a11y) · GitHub",
+    url: "https://github.com/royestheking-a11y",
+    breadcrumb: "https://github.com > royestheking-a11y > rizqara-projects",
+    category: "Tech",
+    keywords: ["rizqara projects github", "rizqara project repo", "rizqara workspace github", "rizqara code"],
+    desc: "Active development workspace repository for current Rizqara Tech client websites, automation applications, and active conglomerate portals."
+  },
+  // QuickHire
+  {
+    id: "quick-hire",
+    title: "QuickHire | Connect Ambitious Talent with Startup Jobs",
+    url: "https://quickhiree.vercel.app/",
+    breadcrumb: "https://quickhiree.vercel.app",
+    category: "Portfolio",
+    keywords: ["quickhire", "quick hire", "career platform", "job finder", "startup recruitment", "profile management"],
+    desc: "QuickHire is a premium career platform connecting ambitious talent with innovative startups. Features comprehensive professional profile management, one-click job applications, and real-time candidate pipeline tracking."
+  },
+  // Techno Care Academy
+  {
+    id: "techno-care-academy",
+    title: "Techno Care Academy - Complete Educational Platform",
+    url: "https://technocareacademy.vercel.app/",
+    breadcrumb: "https://technocareacademy.vercel.app",
+    category: "Portfolio",
+    keywords: ["techno care academy", "educational platform", "bangladesh coaching", "class 9", "class 10", "polytechnic portal"],
+    desc: "Techno Care Academy is a full-featured educational coaching platform for Class 9, Class 10, and Polytechnic programs in Bangladesh. Offers student portals for course enrollment, books ordering, notes access, CMS admin panels, real-time live classes, and Bengali interface."
+  },
+  // Lovedetox
+  {
+    id: "lovedetox",
+    title: "Lovedetox | Helping Hearts Heal, One Day at a Time",
+    url: "https://lovedetox.vercel.app/",
+    breadcrumb: "https://lovedetox.vercel.app",
+    category: "Portfolio",
+    keywords: ["lovedetox", "love detox", "relationship healing", "mental wellness", "heartbreak recovery"],
+    desc: "Lovedetox is a curated emotional wellness and relationship healing application. Providing guided journaling, motivational micro-steps, recovery tracking, and a warm community for healing hearts."
+  },
+  // Auraz Multi-Vendor E-Commerce
+  {
+    id: "auraz-ecommerce",
+    title: "Auraz | Complete Multi-Vendor E-Commerce Marketplace",
+    url: "https://aurazecommerce.vercel.app/",
+    breadcrumb: "https://aurazecommerce.vercel.app",
+    category: "Portfolio",
+    keywords: ["auraz ecommerce", "multi vendor", "online shopping", "ecommerce marketplace", "aurazecommerce"],
+    desc: "Auraz is a state-of-the-art multi-vendor e-commerce platform. Connects dozens of verified sellers and thousands of products under a secure billing, cart management, instant checkout, and real-time shipping tracking grid."
+  },
+  // Sunflix Entertainment
+  {
+    id: "sunflix",
+    title: "Sunflix Pro | Watch. Shine. Repeat. — Premium Entertainment Hub",
+    url: "https://sunflixpro.vercel.app/",
+    breadcrumb: "https://sunflixpro.vercel.app",
+    category: "Portfolio",
+    keywords: ["sunflix", "sunflixpro", "streaming service", "movies online", "video distribution", "entertainment platform"],
+    desc: "Sunflix Pro is your ultimate destination for entertainment that brightens your day. Stream 4K cinematic movies, original TV shows, live broadcasts, and customized playlists on an ad-free user interface."
+  },
+  // Aura Movies
+  {
+    id: "aura-movies",
+    title: "Aura Movies | Discover, Watch, and Download 4K Movies",
+    url: "https://auramoviespro.vercel.app/",
+    breadcrumb: "https://auramoviespro.vercel.app",
+    category: "Portfolio",
+    keywords: ["aura movies", "discover movies", "download movies", "4k streaming", "auramoviespro"],
+    desc: "Aura Movies is a next-generation film directory. Discover popular releases, explore details, watch high-fidelity movie trailers, and download copies securely under a mobile-first premium UI."
+  },
+  // Dr Project (Dr. Khairul Islam)
+  {
+    id: "dr-khairul",
+    title: "Dr. Khairul Islam | Professional Medical Consultation & Portal",
+    url: "https://drkhairulislam.vercel.app/",
+    breadcrumb: "https://drkhairulislam.vercel.app",
+    category: "Client",
+    keywords: ["dr khairul islam", "dr project", "medical consulting", "dhaka doctor", "drkhairulislam"],
+    desc: "Official professional medical advisory portal of Dr. Khairul Islam. Booking real-time appointments, reading medical articles, downloading prescriptions, and viewing patient reviews."
+  },
+  // Habiba Khairy
+  {
+    id: "habiba-khairy",
+    title: "Habiba Khairy | Web Developer & Software Specialist (HK Logo)",
+    url: "https://habibakhiry.vercel.app/",
+    breadcrumb: "https://habibakhiry.vercel.app",
+    category: "Client",
+    keywords: ["habiba khairy", "hk logo", "habibakhiry", "web development client", "portfolio"],
+    desc: "Official custom portfolio site of Habiba Khairy. Displaying elite frontend work, professional brand styling with the custom HK signature branding, and interactive interface showcases."
+  },
+  // Humanity Public Library (Sponsored product added at the bottom because it's old and free)
+  {
+    id: "humanity-public-library",
+    title: "Humanity Public Library | Free Sponsored Education for Everyone",
+    url: "https://www.humanitypubliclibrary.org/",
+    breadcrumb: "https://www.humanitypubliclibrary.org",
+    category: "Sponsored",
+    keywords: ["humanity public library", "human public library", "free books", "sponsored education", "free library"],
+    desc: "Humanity Public Library is our proudly sponsored non-profit product, providing thousands of educational books and documents completely free. We do not accept even a single penny, aiming to support human knowledge and free education."
+  },
+  // QuakeShield (Old product added at the bottom because it's old)
+  {
+    id: "quakeshield",
+    title: "QuakeShield | AI-Powered Seismic Monitoring & Emergency Response",
+    url: "https://quekshield.vercel.app/",
+    breadcrumb: "https://quekshield.vercel.app",
+    category: "Old Projects",
+    keywords: ["quakeshield", "quekshield", "seismic monitoring", "earthquake prediction", "ai emergency response", "hyper-local risk assessment"],
+    desc: "QuakeShield is a state-of-the-art, AI-powered seismic monitoring and emergency response application designed to protect lives through predictive intelligence and hyper-local risk assessment."
   }
 ];
 
@@ -512,6 +712,134 @@ export const imageResults: ImageResult[] = [
     source: "Pengu Ecosystem",
     sourceUrl: "https://pengui.tech/",
     keywords: ["pengu tech", "pengu", "career development", "team", "recruitment"]
+  },
+  // Rizqara Healthcare
+  {
+    url: "/rizqarahealthcare.png",
+    title: "Rizqara Healthcare - Official Healthcare division logo",
+    source: "Rizqara Healthcare",
+    sourceUrl: "https://www.facebook.com/rizqarahealthcare/",
+    keywords: ["rizqara", "healthcare", "medical", "logo", "branding"]
+  },
+  // Rizqara Extraction
+  {
+    url: "/rizqara extraction.png",
+    title: "Rizqara Extraction - Google Maps Lead Intelligence Chrome Extension and Node.js Dashboard",
+    source: "Rizqara Extraction",
+    sourceUrl: "https://rizqaraextraction.vercel.app/",
+    keywords: ["rizqara extraction", "extraction", "scraper", "maps", "leads", "extension"]
+  },
+  // The Higher Academy of Symbols
+  {
+    url: "/symbolacademy.png",
+    title: "The Higher Academy of Symbols - Academic research center on semiotics and cryptography in the Arab world",
+    source: "Academy of Symbols",
+    sourceUrl: "https://symbolsacademy.vercel.app/",
+    keywords: ["academy of symbols", "symbols academy", "semiotics", "cryptography", "scientific", "research"]
+  },
+  // Pengu AI Company (managed by AI agents)
+  {
+    url: "/mainpengu.png",
+    title: "Pengu Inc - Future AI-agent managed software development company branding",
+    source: "Pengu Inc",
+    sourceUrl: "https://penguinc.vercel.app/",
+    keywords: ["pengu inc", "ai agent", "software company", "branding", "logo"]
+  },
+  // Humanity Public Library
+  {
+    url: "/Humanity Public Library.png",
+    title: "Humanity Public Library - Free sponsored education and human knowledge library project",
+    source: "Humanity Library",
+    sourceUrl: "https://www.humanitypubliclibrary.org/",
+    keywords: ["humanity", "public library", "sponsored", "books", "education", "free"]
+  },
+  // QuakeShield
+  {
+    url: "/Quekshield.png",
+    title: "QuakeShield - State-of-the-art AI-powered seismic monitoring and risk assessment emergency response application",
+    source: "QuakeShield AI",
+    sourceUrl: "https://quekshield.vercel.app/",
+    keywords: ["quakeshield", "quekshield", "seismic", "earthquake", "monitoring", "alert"]
+  },
+  // Aurangzeb Sunny Portfolio 1
+  {
+    url: "/aurangzebsunny.png",
+    title: "Aurangzeb Sunny - High-end premium developer portfolio experience layout and interface showcase",
+    source: "Sunny Portfolio V1",
+    sourceUrl: "https://aurangzebsunny.vercel.app/",
+    keywords: ["aurangzeb sunny", "sunny portfolio", "developer", "resume", "designer"]
+  },
+  // Aurangzeb Sunny Portfolio 2
+  {
+    url: "/aurangzeb.png",
+    title: "Aurangzeb Sunny - Interactive Full-Stack engineer software systems architect dashboard showcase",
+    source: "Sunny Portfolio V2",
+    sourceUrl: "https://aurangzebsunnyy.vercel.app/",
+    keywords: ["aurangzeb", "sunny", "systems", "architect", "engineer", "dashboard"]
+  },
+  // QuickHire
+  {
+    url: "/QH.svg",
+    title: "QuickHire - Premium career platform matching ambitious startup talents with job profiles",
+    source: "QuickHire",
+    sourceUrl: "https://quickhiree.vercel.app/",
+    keywords: ["quickhire", "quick hire", "career", "job", "recruiter", "talent"]
+  },
+  // Techno Care Academy
+  {
+    url: "/technocareacademy.svg",
+    title: "Techno Care Academy - Complete coaching website student portal dashboard and CMS interface",
+    source: "Techno Care",
+    sourceUrl: "https://technocareacademy.vercel.app/",
+    keywords: ["technocare", "care academy", "coaching", "education", "student", "portal"]
+  },
+  // Lovedetox
+  {
+    url: "/lovedetox.png",
+    title: "Lovedetox - Emotional relationship healing and mental wellness tracking application dashboard",
+    source: "Lovedetox",
+    sourceUrl: "https://lovedetox.vercel.app/",
+    keywords: ["lovedetox", "relationship", "healing", "wellness", "hearts"]
+  },
+  // Auraz complete e commerce website multi vendor website
+  {
+    url: "/aurazecommerce.svg",
+    title: "Auraz Multi-Vendor - Premium e-commerce multi-store checkout, billing, and cart catalog management",
+    source: "Auraz Shop",
+    sourceUrl: "https://aurazecommerce.vercel.app/",
+    keywords: ["auraz", "ecommerce", "vendors", "shopping", "marketplace", "multi vendor"]
+  },
+  // Sunflix streaming
+  {
+    url: "/sunflix.png",
+    title: "Sunflix Pro - Watch. Shine. Repeat. 4K Video streaming player and catalog movie gallery layout",
+    source: "Sunflix Pro",
+    sourceUrl: "https://sunflixpro.vercel.app/",
+    keywords: ["sunflix", "streaming", "movies", "tv shows", "player"]
+  },
+  // Aura Movies
+  {
+    url: "/auramovies.svg",
+    title: "Aura Movies - Watch, discover, and download high fidelity cinematic release trailer listings",
+    source: "Aura Movies",
+    sourceUrl: "https://auramoviespro.vercel.app/",
+    keywords: ["aura movies", "download movies", "discover", "cinema", "trailers"]
+  },
+  // Dr Project
+  {
+    url: "/dhk.png",
+    title: "Dr. Khairul Islam Portal - Client doctor appointment, health articles download, and consultations",
+    source: "Dr Khairul",
+    sourceUrl: "https://drkhairulislam.vercel.app/",
+    keywords: ["dr khairul", "doctor", "appointment", "consultation", "medical portal"]
+  },
+  // Habiba khairy client project
+  {
+    url: "/Hk.png",
+    title: "Habiba Khairy Portfolio - Client developer design system showcase and HK signature identity",
+    source: "Habiba Khairy",
+    sourceUrl: "https://habibakhiry.vercel.app/",
+    keywords: ["habiba khairy", "hk logo", "web developer", "design system"]
   }
 ];
 
@@ -674,12 +1002,12 @@ export const knowledgeGraphs: Record<string, KnowledgeGraph> = {
     title: "Rizqara Group",
     subtitle: "Multinational Conglomerate",
     logo: "/rizqara group.jpg",
-    desc: "Rizqara Group is a diversified multinational conglomerate managing high-growth operations in Software & IT, Online Shopping, Overseas Education Consultation, Premium Cafes, Digital News Outlets (Rizqara Times), Social Welfare Foundations (Rizqara Foundation), and Science & Innovation Hubs (Rizqara Science and Innovation Club). Known for its 'hybrid look' and modern approach to client-centric services.",
+    desc: "Rizqara Group is a diversified multinational conglomerate managing high-growth operations in Software & IT, Online Shopping, Overseas Education Consultation, Premium Cafes, Digital News Outlets (Rizqara Times), Social Welfare Foundations (Rizqara Foundation), Science & Innovation Hubs (Rizqara Science and Innovation Club), and Digital Medical & Telehealth Services (Rizqara Healthcare). Known for its 'hybrid look' and modern approach to client-centric services.",
     attributes: [
       { label: "Founded", value: "2023" },
       { label: "Headquarters", value: "Dhaka, Bangladesh" },
       { label: "CEO & Founder", value: "Aurangzeb Sunny" },
-      { label: "Key Divisions", value: "Rizqara Tech, Rizqara Shop, Rizqara Global Education, Rizqara Restaurant, Rizqara Science and Innovation Club, Rizqara Foundation, Rizqara Times" },
+      { label: "Key Divisions", value: "Rizqara Tech, Rizqara Shop, Rizqara Global Education, Rizqara Restaurant, Rizqara Science and Innovation Club, Rizqara Foundation, Rizqara Times, Rizqara Healthcare" },
       { label: "Parent Organization", value: "Rizqara Group Holdings" }
     ],
     socials: [
@@ -700,6 +1028,8 @@ export const knowledgeGraphs: Record<string, KnowledgeGraph> = {
     ],
     socials: [
       { name: "Website", url: "https://www.rizqara.tech/" },
+      { name: "GitHub (Official)", url: "https://github.com/rizqaratech" },
+      { name: "GitHub (Workspace)", url: "https://github.com/royestheking-a11y" },
       { name: "Facebook", url: "https://www.facebook.com/rizqaratechology/" },
       { name: "LinkedIn", url: "https://www.linkedin.com/company/rizqara-tech" },
       { name: "YouTube", url: "https://www.youtube.com/@rizqaratech" },
@@ -854,6 +1184,162 @@ export const knowledgeGraphs: Record<string, KnowledgeGraph> = {
     ],
     socials: [
       { name: "Website", url: "https://zerocodeacademy.vercel.app/" }
+    ]
+  },
+  "healthcare": {
+    title: "Rizqara Healthcare",
+    subtitle: "Healthcare Division of Rizqara Group",
+    logo: "/rizqarahealthcare.png",
+    desc: "Rizqara Healthcare is the digital health and telemedicine division under Rizqara Group. Committed to streamlining patient care, prescription readings, and telehealth consultations, the organization is launching its official website very soon.",
+    attributes: [
+      { label: "Parent Company", value: "Rizqara Group" },
+      { label: "Status", value: "Website Launching Soon (Facebook Page Active)" },
+      { label: "Key Services", value: "Telehealth consultations, automated clinic listings, prescription routing" },
+      { label: "Headquarters", value: "Dhaka, Bangladesh" }
+    ],
+    socials: [
+      { name: "Facebook", url: "https://www.facebook.com/rizqarahealthcare/" }
+    ]
+  },
+  "extraction": {
+    title: "Rizqara Extraction",
+    subtitle: "Professional B2B Lead Scraping Tool",
+    logo: "/rizqara extraction.png",
+    desc: "Rizqara Extraction is a high-speed, premium-designed lead intelligence and scraping application for Google Maps. Packaged as a Chrome Extension and a robust Node.js backend dashboard, it lets B2B sales teams score leads and extract contact details in bulk.",
+    attributes: [
+      { label: "Core Technology", value: "Chrome Extension + Node.js REST API" },
+      { label: "Key Features", value: "Lead Scoring, Email Finder, Social Media Detector, AI Insights, Excel Export" },
+      { label: "Category", value: "SaaS Business Utility / B2B Lead Gen" },
+      { label: "Deploy Platform", value: "Vercel / Node" }
+    ],
+    socials: [
+      { name: "Website", url: "https://rizqaraextraction.vercel.app/" }
+    ]
+  },
+  "symbols": {
+    title: "The Higher Academy of Symbols",
+    subtitle: "Arab Research Institution",
+    logo: "/symbolacademy.png",
+    desc: "The Higher Academy of Symbols is a smart educational institution focused on rigorous scientific research. It is dedicated to being the primary reference in the Arab world for the study of symbolism, semiotics, and cryptography.",
+    attributes: [
+      { label: "Specialization", value: "Symbolism, Semiotics, & Cryptography research" },
+      { label: "Region Focus", value: "Middle East & Arab World" },
+      { label: "Institution Type", value: "Private Research & Educational Center" },
+      { label: "System Status", value: "Fully operational" }
+    ],
+    socials: [
+      { name: "Website", url: "https://symbolsacademy.vercel.app/" }
+    ]
+  },
+  "penguinc": {
+    title: "Pengu Inc",
+    subtitle: "Autonomous AI Software Company",
+    logo: "/mainpengu.png",
+    desc: "Pengu Inc is a pioneer software organization managed entirely by autonomous AI agents. The platform designs, codes, reviews, and deploys high-end consumer products, SaaS pipelines, and student utilities automatically.",
+    attributes: [
+      { label: "Parent Brand", value: "Pengu Tech" },
+      { label: "Management Mode", value: "100% Autonomous AI Agents" },
+      { label: "Key Products", value: "Pengu AI, ElevateCV, Admission Bondu, Zero Code Academy" },
+      { label: "Social Media Channels", value: "Facebook, Instagram, TikTok, Pinterest" }
+    ],
+    socials: [
+      { name: "Website", url: "https://penguinc.vercel.app/" },
+      { name: "Facebook", url: "https://www.facebook.com/penguproject" },
+      { name: "Instagram", url: "https://instagram.com/project.pengu" },
+      { name: "TikTok", url: "https://tiktok.com/@pengu.project" },
+      { name: "Pinterest", url: "https://www.pinterest.com/penguprojects/" }
+    ]
+  },
+  "sunny": {
+    title: "Aurangzeb Sunny",
+    subtitle: "Systems Architect & Full-Stack Engineer",
+    logo: "/aurangzebsunny.png",
+    desc: "Aurangzeb Sunny is a high-end software engineer, systems architect, and the founder of the Rizqara Group digital ecosystem. Specializes in building premium, responsive Next.js apps, AI toolchains, Chrome extensions, and complex multi-vendor e-commerce engines.",
+    attributes: [
+      { label: "Designation", value: "Founder of Rizqara Group / Full Stack Developer" },
+      { label: "Primary Portfolios", value: "aurangzebsunny.vercel.app & aurangzebsunnyy.vercel.app" },
+      { label: "Core Skills", value: "React, TypeScript, Next.js, Node.js, AI Agents, Web Scraping" },
+      { label: "Key Creations", value: "QuickHire, Techno Care Academy, LoveDetox, Auraz E-Commerce, Sunflix, Aura Movies" }
+    ],
+    socials: [
+      { name: "Portfolio V1", url: "https://aurangzebsunny.vercel.app/" },
+      { name: "Portfolio V2", url: "https://aurangzebsunnyy.vercel.app/" },
+      { name: "GitHub", url: "https://github.com/royestheking-a11y" }
+    ]
+  },
+  "technocare": {
+    title: "Techno Care Academy",
+    subtitle: "Bangladesh Academic Coaching Platform",
+    logo: "/technocareacademy.svg",
+    desc: "Techno Care Academy is a full-featured online and offline educational portal in Bangladesh, designed for Class 9, Class 10, and Polytechnic programs. Supports Bengali-first interactive learning and high-fidelity CMS upload panels.",
+    attributes: [
+      { label: "Curriculum Focus", value: "Class 9, Class 10 & Polytechnic coaching" },
+      { label: "Language Mode", value: "Bengali (বাংলা)" },
+      { label: "Tech Stack", value: "React Student Portal, Live Stream Classes, CMS Admin Panel" },
+      { label: "Features", value: "Course enrollment, online book store, notes distribution, AI chat support" }
+    ],
+    socials: [
+      { name: "Website", url: "https://technocareacademy.vercel.app/" }
+    ]
+  },
+  "jeevita": {
+    title: "Jeevita Healthcare",
+    subtitle: "AI Auto Prescription Reader & Rapid Pill Delivery",
+    logo: "/jeevita.jpeg",
+    desc: "Jeevita Healthcare is a pioneer telemedicine application under Pengu Tech and Rizqara Tech. Utilizing high-end optical character recognition (OCR) and tailored clinical AI models, the app scans handwritten doctor prescriptions, verifies appropriate pill dosages, builds user carts, and coordinates delivery through verified local pharmacies.",
+    attributes: [
+      { label: "Parent Group", value: "Pengu Tech / Rizqara Tech" },
+      { label: "Core Feature", value: "Automated Prescription Digitization & OCR Reading" },
+      { label: "Pill Matching", value: "Dosage Validation & Delivery Scheduling" },
+      { label: "Platform Status", value: "Active and Fully Operational" }
+    ],
+    socials: [
+      { name: "Website", url: "https://jeevita.vercel.app/" }
+    ]
+  },
+  "solution": {
+    title: "Rizqara Solution",
+    subtitle: "Corporate Consulting & ERP Management",
+    logo: "/rizqarasolution.png",
+    desc: "Rizqara Solution is the specialized corporate advisory, business consultancy, and enterprise system integration division of Rizqara Group. It provides comprehensive legal frameworks, administrative optimization schemes, startup tax filings, compliance audits, and tailor-made ERP platforms to maximize business productivity.",
+    attributes: [
+      { label: "Parent Company", value: "Rizqara Group" },
+      { label: "Core Expertise", value: "Corporate Advisory, Startup Auditing, ERP Integration" },
+      { label: "Services", value: "Tax Filings, Business Advisory, Regulatory Compliance" },
+      { label: "Status", value: "Fully Operational" }
+    ],
+    socials: [
+      { name: "Website", url: "https://rizqarasolution.vercel.app/" }
+    ]
+  },
+  "elevatecv": {
+    title: "ElevateCV",
+    subtitle: "AI Resume Builder & Smart ATS Optimizer",
+    logo: "/elevatecv.png",
+    desc: "ElevateCV is an advanced, AI-driven resume drafting and applicant tracking system (ATS) optimization platform incubated under Pengu Tech. It empowers job seekers and students to design professional, ATS-compliant resumes in real-time, offering instant structural feedback, tailored keyword suggestions, and gorgeous, recruiter-approved templates.",
+    attributes: [
+      { label: "Parent Incubator", value: "Pengu Tech / Rizqara Tech" },
+      { label: "Core Technology", value: "AI Resume Parser, ATS Scoring Engine, Tailwind Design Engine" },
+      { label: "Services", value: "Resume Review, PDF Exports, Cover Letter Generation" },
+      { label: "Status", value: "Active and Fully Operational" }
+    ],
+    socials: [
+      { name: "Website", url: "https://elevatecvv.vercel.app/" }
+    ]
+  },
+  "velvii": {
+    title: "Velvii Dating",
+    subtitle: "Safe, Premium Online Dating & Curated Matchmaking",
+    logo: "/velvii.png",
+    desc: "Velvii is a secure, premium online dating and social matching web application incubated under Pengu Tech. Featuring verified user profiles, matching algorithms, interactive safe-video calling, and real-time chat, it lets users discover and build meaningful connections safely.",
+    attributes: [
+      { label: "Parent Brand / Incubator", value: "Pengu Tech / Rizqara Tech" },
+      { label: "Core Technology", value: "Verified Profiles, Dynamic Matching, Safe Video Calling, Real-Time Chat" },
+      { label: "Category", value: "Social Networking / Premium Dating" },
+      { label: "Platform Status", value: "Active and Fully Operational" }
+    ],
+    socials: [
+      { name: "Website", url: "https://velvii.vercel.app/login" }
     ]
   }
 };

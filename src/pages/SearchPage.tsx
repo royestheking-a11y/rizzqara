@@ -81,7 +81,24 @@ const SearchPage: React.FC = () => {
     "zero code academy",
     "jeevita",
     "voca messenger",
-    "velvii dating"
+    "velvii dating",
+    "rizqara healthcare",
+    "rizqara extraction",
+    "the higher academy of symbols",
+    "symbols academy",
+    "pengu inc",
+    "pengu ai",
+    "humanity public library",
+    "quakeshield",
+    "aurangzeb sunny portfolio",
+    "quickhire",
+    "techno care academy",
+    "lovedetox",
+    "auraz ecommerce",
+    "sunflix",
+    "aura movies",
+    "dr khairul islam",
+    "habiba khairy"
   ];
 
   // Auto-complete suggestion filter
@@ -192,12 +209,33 @@ const SearchPage: React.FC = () => {
     }
 
     // Otherwise, filter items matching the query
-    const filtered = searchItems.filter(item => 
+    let filtered = searchItems.filter(item => 
       item.title.toLowerCase().includes(norm) ||
       item.desc.toLowerCase().includes(norm) ||
       item.category.toLowerCase().includes(norm) ||
       item.keywords.some(k => k.toLowerCase().includes(norm))
     );
+
+    // Intelligent term fallback: if strict phrase match is empty, check query terms
+    if (filtered.length === 0) {
+      const stopWords = ['app', 'the', 'and', 'for', 'web', 'link', 'click', 'show', 'of', 'in', 'on', 'with', 'a', 'to'];
+      const queryTerms = norm.split(/\s+/).filter(word => word.length > 1 && !stopWords.includes(word));
+      if (queryTerms.length > 0) {
+        filtered = searchItems.filter(item => {
+          const titleLower = item.title.toLowerCase();
+          const descLower = item.desc.toLowerCase();
+          const catLower = item.category.toLowerCase();
+          const keywordsLower = item.keywords.map(k => k.toLowerCase());
+          
+          return queryTerms.some(word => 
+            titleLower.includes(word) ||
+            descLower.includes(word) ||
+            catLower.includes(word) ||
+            keywordsLower.some(k => k.includes(word))
+          );
+        });
+      }
+    }
 
     // Compute relevance scores for each matching item
     const scored = filtered.map(item => {
@@ -269,31 +307,73 @@ const SearchPage: React.FC = () => {
   const getFilteredImages = (q: string) => {
     const norm = q.toLowerCase().trim();
     if (!norm || norm === 'rizqara') return imageResults;
-    return imageResults.filter(img => 
+    let filtered = imageResults.filter(img => 
       img.title.toLowerCase().includes(norm) ||
       img.source.toLowerCase().includes(norm) ||
       img.keywords.some(k => k.toLowerCase().includes(norm))
     );
+    if (filtered.length === 0) {
+      const stopWords = ['app', 'the', 'and', 'for', 'web', 'link', 'click', 'show', 'of', 'in', 'on', 'with', 'a', 'to'];
+      const queryTerms = norm.split(/\s+/).filter(word => word.length > 1 && !stopWords.includes(word));
+      if (queryTerms.length > 0) {
+        filtered = imageResults.filter(img => 
+          queryTerms.some(word => 
+            img.title.toLowerCase().includes(word) ||
+            img.source.toLowerCase().includes(word) ||
+            img.keywords.some(k => k.toLowerCase().includes(word))
+          )
+        );
+      }
+    }
+    return filtered;
   };
 
   const getFilteredVideos = (q: string) => {
     const norm = q.toLowerCase().trim();
     if (!norm || norm === 'rizqara') return videoResults;
-    return videoResults.filter(vid => 
+    let filtered = videoResults.filter(vid => 
       vid.title.toLowerCase().includes(norm) ||
       vid.channel.toLowerCase().includes(norm) ||
       vid.keywords.some(k => k.toLowerCase().includes(norm))
     );
+    if (filtered.length === 0) {
+      const stopWords = ['app', 'the', 'and', 'for', 'web', 'link', 'click', 'show', 'of', 'in', 'on', 'with', 'a', 'to'];
+      const queryTerms = norm.split(/\s+/).filter(word => word.length > 1 && !stopWords.includes(word));
+      if (queryTerms.length > 0) {
+        filtered = videoResults.filter(vid => 
+          queryTerms.some(word => 
+            vid.title.toLowerCase().includes(word) ||
+            vid.channel.toLowerCase().includes(word) ||
+            vid.keywords.some(k => k.toLowerCase().includes(word))
+          )
+        );
+      }
+    }
+    return filtered;
   };
 
   const getFilteredNews = (q: string) => {
     const norm = q.toLowerCase().trim();
     if (!norm || norm === 'rizqara') return newsResults;
-    return newsResults.filter(n => 
+    let filtered = newsResults.filter(n => 
       n.title.toLowerCase().includes(norm) ||
       n.desc.toLowerCase().includes(norm) ||
       n.keywords.some(k => k.toLowerCase().includes(norm))
     );
+    if (filtered.length === 0) {
+      const stopWords = ['app', 'the', 'and', 'for', 'web', 'link', 'click', 'show', 'of', 'in', 'on', 'with', 'a', 'to'];
+      const queryTerms = norm.split(/\s+/).filter(word => word.length > 1 && !stopWords.includes(word));
+      if (queryTerms.length > 0) {
+        filtered = newsResults.filter(n => 
+          queryTerms.some(word => 
+            n.title.toLowerCase().includes(word) ||
+            n.desc.toLowerCase().includes(word) ||
+            n.keywords.some(k => k.toLowerCase().includes(word))
+          )
+        );
+      }
+    }
+    return filtered;
   };
 
   const getItemLogo = (res: SearchResult): string => {
@@ -301,7 +381,15 @@ const SearchPage: React.FC = () => {
     const cat = res.category.toLowerCase();
     const title = res.title.toLowerCase();
     
-    // First check: Is it a social media link? If yes, show the platform's official brand logo favicon!
+    // First check: Specific social pages belonging to our divisions
+    if (url.includes('facebook.com/rizqarahealthcare')) {
+      return '/rizqarahealthcare.png';
+    }
+    if (url.includes('facebook.com/penguproject') || url.includes('instagram.com/project.pengu') || url.includes('tiktok.com/@pengu.project') || url.includes('pinterest.com/penguprojects')) {
+      return '/pengu.png';
+    }
+
+    // Generic social media check
     if (url.includes('facebook.com')) {
       return 'https://cdn-icons-png.flaticon.com/512/124/124010.png';
     }
@@ -324,23 +412,54 @@ const SearchPage: React.FC = () => {
       return 'https://cdn-icons-png.flaticon.com/512/145/145808.png';
     }
 
-    if (url.includes('rizqara.tech') || cat.includes('tech')) {
-      return '/rizqaratech.png';
-    }
-    if (url.includes('rizqarashop') || cat.includes('shop')) {
-      return '/rizqarashop.png';
-    }
-    if (url.includes('rizqaraglobaleducation') || cat.includes('education') || cat.includes('global education')) {
-      return '/rizqaraglobaledu.png';
-    }
-    if (url.includes('rizqararestaurant') || cat.includes('restaurant')) {
-      return '/rizqararestaurant.png';
-    }
-    if (url.includes('rsic') || cat.includes('club') || cat.includes('science')) {
+    // Specific product/portfolio mappings
+    if (url.includes('rsic') || url.includes('rsiclub') || title.includes('science and innovation') || title.includes('innovation club')) {
       return '/rizqaraclub.png';
     }
-    if (url.includes('rizqarafoundation') || cat.includes('foundation')) {
-      return '/rizqarafoundation.png';
+    if (url.includes('rizqaraextraction') || title.includes('extraction')) {
+      return '/rizqara extraction.png';
+    }
+    if (url.includes('symbolsacademy') || title.includes('symbols academy')) {
+      return '/symbolacademy.png';
+    }
+    if (url.includes('penguinc') || title.includes('pengu inc')) {
+      return '/mainpengu.png';
+    }
+    if (url.includes('penguaii') || title.includes('pengu ai')) {
+      return '/pengu.png';
+    }
+    if (url.includes('humanitypubliclibrary') || title.includes('humanity public')) {
+      return '/Humanity Public Library.png';
+    }
+    if (url.includes('quekshield') || title.includes('quakeshield')) {
+      return '/Quekshield.png';
+    }
+    if (url.includes('aurangzebsunnyy') || url.includes('aurangzebsunny.vercel.app')) {
+      return url.includes('aurangzebsunnyy') ? '/aurangzeb.png' : '/aurangzebsunny.png';
+    }
+    if (url.includes('quickhire') || title.includes('quickhire')) {
+      return '/QH.svg';
+    }
+    if (url.includes('technocareacademy') || title.includes('techno care')) {
+      return '/technocareacademy.svg';
+    }
+    if (url.includes('lovedetox') || title.includes('lovedetox')) {
+      return '/lovedetox.png';
+    }
+    if (url.includes('aurazecommerce') || title.includes('auraz')) {
+      return '/aurazecommerce.svg';
+    }
+    if (url.includes('sunflix') || title.includes('sunflix')) {
+      return '/sunflix.png';
+    }
+    if (url.includes('auramovies') || title.includes('aura movies')) {
+      return '/auramovies.svg';
+    }
+    if (url.includes('drkhairulislam') || title.includes('dr khairul')) {
+      return '/dhk.png';
+    }
+    if (url.includes('habibakhiry') || title.includes('habiba')) {
+      return '/Hk.png';
     }
     if (url.includes('admissionbondu') || title.includes('bondu')) {
       return '/admission bondu.png';
@@ -353,6 +472,37 @@ const SearchPage: React.FC = () => {
     }
     if (url.includes('zerocode') || title.includes('zero code')) {
       return '/zerocode.svg';
+    }
+    if (url.includes('jeevita') || title.includes('jeevita')) {
+      return '/jeevita.jpeg';
+    }
+    if (url.includes('rizqarasolution') || title.includes('rizqara solution')) {
+      return '/rizqarasolution.png';
+    }
+    if (url.includes('elevatecv') || title.includes('elevatecv')) {
+      return '/elevatecv.png';
+    }
+    if (url.includes('velvii') || title.includes('velvii') || title.includes('velvi')) {
+      return '/velvii.png';
+    }
+
+    if (url.includes('rizqara.tech') || cat.includes('tech')) {
+      return '/rizqaratech.png';
+    }
+    if (url.includes('rizqarashop') || cat.includes('shop')) {
+      return '/rizqarashop.png';
+    }
+    if (url.includes('rizqaraglobaleducation') || cat.includes('education') || cat.includes('global education')) {
+      return '/rizqaraglobaledu.png';
+    }
+    if (url.includes('rizqararestaurant') || cat.includes('restaurant')) {
+      return '/rizqararestaurant.png';
+    }
+    if (cat.includes('club') || cat.includes('science')) {
+      return '/rizqaraclub.png';
+    }
+    if (url.includes('rizqarafoundation') || cat.includes('foundation')) {
+      return '/rizqarafoundation.png';
     }
     if (url.includes('pengu') || cat.includes('pengu')) {
       return '/pengu.png';
@@ -385,15 +535,49 @@ const SearchPage: React.FC = () => {
     if (norm.includes('pinterest')) {
       return 'https://cdn-icons-png.flaticon.com/512/145/145808.png';
     }
+    if (norm.includes('github')) {
+      return 'https://cdn-icons-png.flaticon.com/512/25/25231.png';
+    }
     return '';
   };
 
   const getKnowledgeGraph = (q: string): KnowledgeGraph | null => {
     const norm = q.toLowerCase().trim();
     if (!norm) return null;
+
+    if (norm.includes('jeevita') || norm.includes('prescription reader') || norm.includes('prescription reading')) {
+      return knowledgeGraphs['jeevita'];
+    }
+    if (norm.includes('solution') || norm.includes('rizqara solution')) {
+      return knowledgeGraphs['solution'];
+    }
+    if (norm.includes('elevatecv') || norm.includes('elevate cv') || norm.includes('ats optimizer') || (norm.includes('cv') && !norm.includes('pengu'))) {
+      return knowledgeGraphs['elevatecv'];
+    }
+    if (norm.includes('velvii') || norm.includes('velvi') || norm.includes('dating app') || norm.includes('social matching')) {
+      return knowledgeGraphs['velvii'];
+    }
     
     if (norm === 'rizqara' || norm.includes('group') || norm === 'conglomerate') {
       return knowledgeGraphs['rizqara'];
+    }
+    if (norm.includes('healthcare') || norm.includes('medical') || norm.includes('health') || norm === 'doctor' || norm === 'clinic') {
+      return knowledgeGraphs['healthcare'];
+    }
+    if (norm.includes('extraction') || norm.includes('scraper') || norm.includes('lead intelligence')) {
+      return knowledgeGraphs['extraction'];
+    }
+    if (norm.includes('symbol') || norm.includes('semiotic') || norm.includes('cryptography')) {
+      return knowledgeGraphs['symbols'];
+    }
+    if (norm.includes('penguinc') || norm === 'pengu inc' || norm === 'pengu software') {
+      return knowledgeGraphs['penguinc'];
+    }
+    if (norm.includes('aurangzeb') || norm.includes('sunny') || norm === 'portfolio') {
+      return knowledgeGraphs['sunny'];
+    }
+    if (norm.includes('techno care') || norm.includes('technocare')) {
+      return knowledgeGraphs['technocare'];
     }
     if (norm.includes('restaurant') || norm.includes('food') || norm.includes('cafe')) {
       return knowledgeGraphs['restaurant'];
@@ -416,7 +600,7 @@ const SearchPage: React.FC = () => {
     if (norm.includes('zero code') || norm.includes('academy') || norm.includes('zerocode')) {
       return knowledgeGraphs['zerocode'];
     }
-    if (norm.includes('tech') || norm.includes('pos') || norm.includes('solution') || norm.includes('velvii') || norm.includes('jeevita')) {
+    if (norm.includes('tech') || norm.includes('pos')) {
       return knowledgeGraphs['tech'];
     }
     if (norm.includes('edu') || norm.includes('global')) {
@@ -425,7 +609,7 @@ const SearchPage: React.FC = () => {
     if (norm.includes('shop') || norm.includes('store') || norm.includes('merch') || norm.includes('pinterest')) {
       return knowledgeGraphs['shop'];
     }
-    if (norm.includes('pengu') || norm.includes('cv') || norm.includes('elevate')) {
+    if (norm.includes('pengu')) {
       return knowledgeGraphs['pengu'];
     }
     
