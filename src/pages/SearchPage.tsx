@@ -964,6 +964,7 @@ const SearchPage: React.FC = () => {
     if (norm === 'velvii.com') return 'velvii dating';
     if (norm === 'jeevita.com') return 'jeevita';
     if (norm === 'rizqara.com') return 'rizqara group';
+    if (norm === 'solution.rizqara.tech' || norm === 'rizqarasolution.vercel.app') return 'rizqara solution';
     
     return q;
   };
@@ -1291,7 +1292,7 @@ const SearchPage: React.FC = () => {
     if (url.includes('jeevita') || title.includes('jeevita')) {
       return '/jeevita.jpeg';
     }
-    if (url.includes('rizqarasolution') || title.includes('rizqara solution')) {
+    if (url.includes('solution.rizqara.tech') || url.includes('rizqarasolution') || title.includes('rizqara solution')) {
       return '/rizqarasolution.png';
     }
     if (url.includes('elevatecv') || title.includes('elevatecv')) {

@@ -258,8 +258,8 @@ export const searchItems: SearchResult[] = [
   {
     id: "rizqara-solution",
     title: "Rizqara Solution | Comprehensive Corporate Consulting",
-    url: "https://rizqarasolution.vercel.app/",
-    breadcrumb: "https://rizqarasolution.vercel.app",
+    url: "https://solution.rizqara.tech/",
+    breadcrumb: "https://solution.rizqara.tech",
     category: "Tech",
     keywords: ["rizqara solution", "business consultant", "corporate management", "auditing", "tax advisory"],
     desc: "Rizqara Solution provides legal framework support, business management optimization plans, corporate compliance audits, tax filings, and custom ERP integration consultancies for rising startups."
@@ -1429,7 +1429,7 @@ export const knowledgeGraphs: Record<string, KnowledgeGraph> = {
       { label: "Status", value: "Fully Operational" }
     ],
     socials: [
-      { name: "Website", url: "https://rizqarasolution.vercel.app/" }
+      { name: "Website", url: "https://solution.rizqara.tech/" }
     ]
   },
   "elevatecv": {
