@@ -93,7 +93,7 @@ export const searchItems: SearchResult[] = [
       { title: "Rizqara Tech", url: "https://www.rizqara.tech/", desc: "Custom software solutions and digital products." },
       { title: "Rizqara Shop", url: "https://www.rizqarashop.me/", desc: "Shop premium merchandise, clothing, and gadgets." },
       { title: "Global Education", url: "https://rizqaraglobaleducation.vercel.app/", desc: "Comprehensive university admissions consultant." },
-      { title: "Restaurant", url: "https://rizqararestaurant.vercel.app/", desc: "Fine dining, gourmet delicacies, and catering services." },
+      { title: "Restaurant", url: "https://restaurant.rizqara.tech/", desc: "Fine dining, gourmet delicacies, and catering services." },
       { title: "Rizqara Healthcare", url: "https://www.facebook.com/rizqarahealthcare/", desc: "Smart digital medical services, telehealth consultations, and patient care." },
       { title: "Science & Innovation", url: "https://rsiclub.vercel.app/", desc: "STEM activities, hands-on robotics workshops, and scientific research." },
       { title: "Rizqara Foundation", url: "https://www.facebook.com/rizqaragroup", desc: "Non-profit charitable organization focused on education and social welfare." },
@@ -205,8 +205,8 @@ export const searchItems: SearchResult[] = [
   {
     id: "rizqara-restaurant",
     title: "Rizqara Restaurant | Gourmet Dining, Delivery & Catering",
-    url: "https://rizqararestaurant.vercel.app/",
-    breadcrumb: "https://rizqararestaurant.vercel.app",
+    url: "https://restaurant.rizqara.tech/",
+    breadcrumb: "https://restaurant.rizqara.tech",
     category: "Restaurant",
     keywords: ["rizqara restaurant", "food", "dining", "menu", "restaurant near me", "cafe", "order food"],
     desc: "Rizqara Restaurant is a highly-acclaimed casual dining spot offering continental, oriental, and rich traditional cuisines. Prepared with extreme hygiene, our chef-curated meals are perfect for family dinners, corporate events, and direct home deliveries."
@@ -608,14 +608,14 @@ export const imageResults: ImageResult[] = [
     url: "/rizqararestaurant.png",
     title: "Rizqara Restaurant - Gourmet dining and elite cafe logo",
     source: "Rizqara Restaurant",
-    sourceUrl: "https://rizqararestaurant.vercel.app/",
+    sourceUrl: "https://restaurant.rizqara.tech/",
     keywords: ["rizqara", "restaurant", "cafe", "food", "dining", "logo", "branding"]
   },
   {
     url: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&h=400&fit=crop",
     title: "Rizqara Restaurant: Premium catering, fine dining ambiance, and gourmet delicacies",
     source: "Rizqara Restaurant",
-    sourceUrl: "https://rizqararestaurant.vercel.app/",
+    sourceUrl: "https://restaurant.rizqara.tech/",
     keywords: ["rizqara", "restaurant", "cafe", "food", "catering", "dining"]
   },
   
@@ -1203,7 +1203,7 @@ export const knowledgeGraphs: Record<string, KnowledgeGraph> = {
       { label: "Features", value: "Fine dining, home delivery, banquet catering" }
     ],
     socials: [
-      { name: "Website", url: "https://rizqararestaurant.vercel.app/" }
+      { name: "Website", url: "https://restaurant.rizqara.tech/" }
     ]
   },
   "club": {

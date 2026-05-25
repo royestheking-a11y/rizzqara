@@ -958,7 +958,7 @@ const SearchPage: React.FC = () => {
     if (norm === 'search.rizqara.tech') return 'rizqara search';
     if (norm === 'rizqarashop.me') return 'rizqara shop';
     if (norm === 'rizqaraglobaleducation.vercel.app' || norm === 'rizqaraglobaledu') return 'rizqara global education';
-    if (norm === 'rizqararestaurant.vercel.app') return 'rizqara restaurant';
+    if (norm === 'restaurant.rizqara.tech' || norm === 'rizqararestaurant.vercel.app') return 'rizqara restaurant';
     if (norm === 'rsiclub.vercel.app') return 'rizqara science club';
     if (norm === 'voca.im' || norm === 'vocamessenger.com') return 'voca messenger';
     if (norm === 'velvii.com') return 'velvii dating';
@@ -1315,7 +1315,7 @@ const SearchPage: React.FC = () => {
     if (url.includes('rizqaraglobaleducation') || cat.includes('education') || cat.includes('global education')) {
       return '/rizqaraglobaledu.png';
     }
-    if (url.includes('rizqararestaurant') || cat.includes('restaurant')) {
+    if (url.includes('restaurant.rizqara.tech') || url.includes('rizqararestaurant') || cat.includes('restaurant')) {
       return '/rizqararestaurant.png';
     }
     if (cat.includes('club') || cat.includes('science')) {
