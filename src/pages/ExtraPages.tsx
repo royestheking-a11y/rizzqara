@@ -142,30 +142,163 @@ export const TermsPage: React.FC = () => {
 };
 
 export const SettingsPage: React.FC = () => {
+  const [theme, setTheme] = useState(() => {
+    return document.documentElement.getAttribute('data-theme') || localStorage.getItem('rizqara_theme') || 'light';
+  });
+
+  const [lang, setLang] = useState(() => localStorage.getItem('rizqara_language') || 'en');
+  const [safeSearch, setSafeSearch] = useState(true);
+
+  const [bookmarks, setBookmarks] = useState<any[]>(() => {
+    try {
+      return JSON.parse(localStorage.getItem('rizqara_bookmarks') || '[]');
+    } catch {
+      return [];
+    }
+  });
+
   useEffect(() => {
     updateSEO(
       "Search Settings - Customize Rizqara Search Defaults",
       "Adjust SafeSearch levels, toggle beautiful premium dark mode appearance, and manage search parameters."
     );
   }, []);
+
+  const toggleTheme = () => {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(nextTheme);
+    document.documentElement.setAttribute('data-theme', nextTheme);
+    localStorage.setItem('rizqara_theme', nextTheme);
+  };
+
+  const changeLanguage = (code: string) => {
+    setLang(code);
+    localStorage.setItem('rizqara_language', code);
+  };
+
+  const clearBookmarks = () => {
+    if (window.confirm('Are you sure you want to clear all your saved bookmarks?')) {
+      setBookmarks([]);
+      localStorage.setItem('rizqara_bookmarks', '[]');
+    }
+  };
+
+  const languages = [
+    { code: 'en', name: 'English' },
+    { code: 'bn', name: 'বাংলা (Bangla)' },
+    { code: 'hi', name: 'हिन्दी (Hindi)' },
+    { code: 'ar', name: 'العربية (Arabic)' },
+    { code: 'zh', name: '中文 (Chinese)' },
+    { code: 'ja', name: '日本語 (Japanese)' },
+    { code: 'fr', name: 'Français (French)' },
+    { code: 'es', name: 'Español (Spanish)' },
+    { code: 'ru', name: 'Русский (Russian)' },
+    { code: 'de', name: 'Deutsch (German)' },
+    { code: 'pt', name: 'Português (Portuguese)' }
+  ];
+
   return (
     <PageLayout title="Search Settings">
-      <h2 style={{ fontSize: '32px', marginBottom: '24px' }}>Customize your search experience</h2>
+      <h2 style={{ fontSize: '28px', marginBottom: '24px', fontWeight: '500', color: '#202124' }}>Customize your search experience</h2>
+      
       <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '20px', border: '1px solid #dadce0', borderRadius: '8px' }}>
+        
+        {/* Theme Picker */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '20px', border: '1px solid #dadce0', borderRadius: '8px', backgroundColor: 'white' }}>
           <div>
-            <h3 style={{ fontSize: '18px', fontWeight: '500' }}>Dark Mode</h3>
-            <p style={{ color: '#70757a' }}>Adjust the appearance of Rizqara</p>
+            <h3 style={{ fontSize: '18px', fontWeight: '500', color: '#202124', marginBottom: '4px' }}>Appearance Mode</h3>
+            <p style={{ color: '#70757a', fontSize: '14px' }}>Currently set to <strong>{theme === 'dark' ? 'Dark Mode' : 'Light Mode'}</strong></p>
           </div>
-          <button style={{ color: 'var(--primary)', fontWeight: '500' }}>Toggle</button>
+          <button 
+            onClick={toggleTheme}
+            style={{ 
+              color: 'var(--primary)', 
+              fontWeight: '600', 
+              border: '1px solid var(--primary)', 
+              padding: '8px 16px', 
+              borderRadius: '20px', 
+              background: 'transparent',
+              cursor: 'pointer',
+              fontSize: '13px'
+            }}
+          >
+            Toggle Mode
+          </button>
         </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '20px', border: '1px solid #dadce0', borderRadius: '8px' }}>
+
+        {/* Language Picker */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '20px', border: '1px solid #dadce0', borderRadius: '8px', backgroundColor: 'white' }}>
+          <div style={{ flex: 1, marginRight: '20px' }}>
+            <h3 style={{ fontSize: '18px', fontWeight: '500', color: '#202124', marginBottom: '4px' }}>System Language</h3>
+            <p style={{ color: '#70757a', fontSize: '14px' }}>Choose your default search engine and AI overview language</p>
+          </div>
+          <select 
+            value={lang} 
+            onChange={(e) => changeLanguage(e.target.value)}
+            style={{
+              padding: '10px 16px',
+              borderRadius: '8px',
+              border: '1px solid #dadce0',
+              fontSize: '14px',
+              color: '#3c4043',
+              outline: 'none',
+              cursor: 'pointer',
+              fontWeight: '500'
+            }}
+          >
+            {languages.map(l => (
+              <option key={l.code} value={l.code}>{l.name}</option>
+            ))}
+          </select>
+        </div>
+
+        {/* Bookmarks Manager */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '20px', border: '1px solid #dadce0', borderRadius: '8px', backgroundColor: 'white' }}>
           <div>
-            <h3 style={{ fontSize: '18px', fontWeight: '500' }}>SafeSearch</h3>
-            <p style={{ color: '#70757a' }}>Filter explicit content from your results</p>
+            <h3 style={{ fontSize: '18px', fontWeight: '500', color: '#202124', marginBottom: '4px' }}>Bookmarks & Collections</h3>
+            <p style={{ color: '#70757a', fontSize: '14px' }}>You have saved <strong>{bookmarks.length}</strong> search results</p>
           </div>
-          <button style={{ color: 'var(--primary)', fontWeight: '500' }}>On</button>
+          <button 
+            onClick={clearBookmarks}
+            disabled={bookmarks.length === 0}
+            style={{ 
+              color: bookmarks.length === 0 ? '#cccccc' : '#d93025', 
+              fontWeight: '600', 
+              border: '1px solid ' + (bookmarks.length === 0 ? '#e0e0e0' : '#fad2cf'), 
+              padding: '8px 16px', 
+              borderRadius: '20px', 
+              background: bookmarks.length === 0 ? '#fafafa' : '#fce8e6',
+              cursor: bookmarks.length === 0 ? 'default' : 'pointer',
+              fontSize: '13px'
+            }}
+          >
+            Clear Bookmarks
+          </button>
         </div>
+
+        {/* SafeSearch */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '20px', border: '1px solid #dadce0', borderRadius: '8px', backgroundColor: 'white' }}>
+          <div>
+            <h3 style={{ fontSize: '18px', fontWeight: '500', color: '#202124', marginBottom: '4px' }}>SafeSearch Filter</h3>
+            <p style={{ color: '#70757a', fontSize: '14px' }}>Filters explicit or mature search content</p>
+          </div>
+          <button 
+            onClick={() => setSafeSearch(!safeSearch)}
+            style={{ 
+              color: safeSearch ? '#1e8e3e' : '#70757a', 
+              fontWeight: '600', 
+              border: '1px solid ' + (safeSearch ? '#c4eed0' : '#dadce0'), 
+              padding: '8px 16px', 
+              borderRadius: '20px', 
+              background: safeSearch ? '#e6f4ea' : 'transparent',
+              cursor: 'pointer',
+              fontSize: '13px'
+            }}
+          >
+            {safeSearch ? 'Active' : 'Inactive'}
+          </button>
+        </div>
+
       </div>
     </PageLayout>
   );

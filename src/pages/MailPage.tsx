@@ -14,6 +14,19 @@ const logo = '/rizqara.png';
 import { updateSEO } from '../utils/seo';
 import { motion, AnimatePresence } from 'framer-motion';
 
+interface Email {
+  id: number;
+  sender: string;
+  subject: string;
+  snippet: string;
+  body: string;
+  time: string;
+  unread: boolean;
+  folder: string;
+  category: string;
+  starred: boolean;
+}
+
 const MailPage: React.FC = () => {
   const navigate = useNavigate();
   const authDataStr = localStorage.getItem('rizqara_auth');
@@ -50,13 +63,26 @@ const MailPage: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState('Primary');
   const [searchQuery, setSearchQuery] = useState('');
 
+  // Compose dynamic states
+  const [composeTo, setComposeTo] = useState('');
+  const [composeSubject, setComposeSubject] = useState('');
+  const [composeBody, setComposeBody] = useState('');
+
   const categories = [
     { name: 'Primary', icon: MailIcon, color: 'var(--primary)' },
     { name: 'Promotions', icon: Star, color: '#1a73e8' },
     { name: 'Social', icon: User, color: '#1e8e3e' },
   ];
 
-  const [emails, setEmails] = useState(() => {
+  const [emails, setEmails] = useState<Email[]>(() => {
+    const cached = localStorage.getItem('rizqara_emails');
+    if (cached) {
+      try {
+        return JSON.parse(cached);
+      } catch (err) {
+        console.error('Error loading cached emails:', err);
+      }
+    }
     if (isAdmin) {
       return [
         { id: 1, sender: 'Rizqara Support', subject: 'Welcome to your new account', snippet: 'Hi Rizqara user, thank you for joining our community...', body: 'Welcome to Rizqara! We are excited to have you on board. Explore our premium tools and stay productive.', time: '10:30 AM', unread: true, folder: 'Inbox', category: 'Primary', starred: false },
@@ -70,9 +96,14 @@ const MailPage: React.FC = () => {
     return [];
   });
 
-  const filteredEmails = emails.filter(email => {
+  // Sync emails array to localStorage
+  React.useEffect(() => {
+    localStorage.setItem('rizqara_emails', JSON.stringify(emails));
+  }, [emails]);
+
+  const filteredEmails = emails.filter((email: Email) => {
     const matchesSearch = email.sender.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                         email.subject.toLowerCase().includes(searchQuery.toLowerCase());
+                          email.subject.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesFolder = email.folder === activeFolder || (activeFolder === 'Starred' && email.starred);
     const matchesCategory = activeFolder === 'Inbox' ? email.category === activeCategory : true;
     return matchesSearch && matchesFolder && matchesCategory;
@@ -80,7 +111,39 @@ const MailPage: React.FC = () => {
 
   const toggleStar = (e: React.MouseEvent, id: number) => {
     e.stopPropagation();
-    setEmails(emails.map(email => email.id === id ? { ...email, starred: !email.starred } : email));
+    setEmails(emails.map((email: Email) => email.id === id ? { ...email, starred: !email.starred } : email));
+  };
+
+  const deleteEmail = (e: React.MouseEvent, id: number) => {
+    e.stopPropagation();
+    setEmails(emails.filter((email: Email) => email.id !== id));
+    if (selectedEmail?.id === id) {
+      setSelectedEmail(null);
+    }
+  };
+
+  const handleSendEmail = () => {
+    if (!composeTo.trim() || !composeSubject.trim() || !composeBody.trim()) {
+      alert("Please fill in all fields before sending.");
+      return;
+    }
+    const newEmail: Email = {
+      id: emails.length > 0 ? Math.max(...emails.map((e: Email) => e.id)) + 1 : 1,
+      sender: composeTo.trim(),
+      subject: composeSubject.trim(),
+      snippet: composeBody.substring(0, 50) + (composeBody.length > 50 ? '...' : ''),
+      body: composeBody.trim(),
+      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      unread: false,
+      folder: 'Sent',
+      category: 'Primary',
+      starred: false
+    };
+    setEmails([newEmail, ...emails]);
+    setComposeTo('');
+    setComposeSubject('');
+    setComposeBody('');
+    setIsComposeOpen(false);
   };
 
   if (!isLoggedIn) {
@@ -260,7 +323,7 @@ const MailPage: React.FC = () => {
 
               {/* Email List */}
               <div style={{ flex: 1, overflowY: 'auto' }}>
-                {filteredEmails.length > 0 ? filteredEmails.map((email) => (
+                {filteredEmails.length > 0 ? filteredEmails.map((email: Email) => (
                   <div 
                     key={email.id}
                     onMouseEnter={() => setHoveredEmail(email.id)}
@@ -294,10 +357,10 @@ const MailPage: React.FC = () => {
                     <div style={{ width: '120px', display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
                       {hoveredEmail === email.id ? (
                         <div style={{ display: 'flex', gap: '15px', backgroundColor: email.unread ? '#f2f6fc' : 'white', paddingLeft: '10px' }}>
-                          <Archive size={18} color="#5f6368" />
-                          <Trash size={18} color="#5f6368" />
-                          <MailIcon size={18} color="#5f6368" />
-                          <Clock4 size={18} color="#5f6368" />
+                          <Archive size={18} color="#5f6368" onClick={(e) => deleteEmail(e, email.id)} style={{ cursor: 'pointer' }} />
+                          <Trash size={18} color="#5f6368" onClick={(e) => deleteEmail(e, email.id)} style={{ cursor: 'pointer' }} />
+                          <MailIcon size={18} color="#5f6368" style={{ cursor: 'pointer' }} />
+                          <Clock4 size={18} color="#5f6368" style={{ cursor: 'pointer' }} />
                         </div>
                       ) : (
                         <span style={{ color: '#5f6368', fontWeight: email.unread ? '700' : '400' }}>{email.time}</span>
@@ -484,12 +547,32 @@ const MailPage: React.FC = () => {
               </div>
             </div>
             <div style={{ flex: 1, padding: '0 15px', display: 'flex', flexDirection: 'column' }}>
-              <input type="text" placeholder="Recipients" style={{ padding: '10px 0', border: 'none', borderBottom: '1px solid #f1f3f4', fontSize: '14px' }} />
-              <input type="text" placeholder="Subject" style={{ padding: '10px 0', border: 'none', borderBottom: '1px solid #f1f3f4', fontSize: '14px' }} />
-              <textarea style={{ flex: 1, border: 'none', padding: '10px 0', fontSize: '14px', resize: 'none' }}></textarea>
+              <input 
+                type="text" 
+                placeholder="Recipients" 
+                value={composeTo}
+                onChange={(e) => setComposeTo(e.target.value)}
+                style={{ padding: '10px 0', border: 'none', borderBottom: '1px solid #f1f3f4', fontSize: '14px' }} 
+              />
+              <input 
+                type="text" 
+                placeholder="Subject" 
+                value={composeSubject}
+                onChange={(e) => setComposeSubject(e.target.value)}
+                style={{ padding: '10px 0', border: 'none', borderBottom: '1px solid #f1f3f4', fontSize: '14px' }} 
+              />
+              <textarea 
+                placeholder="Write your email here..."
+                value={composeBody}
+                onChange={(e) => setComposeBody(e.target.value)}
+                style={{ flex: 1, border: 'none', padding: '10px 0', fontSize: '14px', resize: 'none' }}
+              ></textarea>
             </div>
             <div style={{ padding: '15px', display: 'flex', alignItems: 'center', gap: '15px' }}>
-              <button style={{ backgroundColor: 'var(--primary)', color: 'white', padding: '10px 24px', borderRadius: '20px', fontWeight: '500' }}>Send</button>
+              <button 
+                onClick={handleSendEmail}
+                style={{ backgroundColor: 'var(--primary)', color: 'white', padding: '10px 24px', borderRadius: '20px', fontWeight: '500', cursor: 'pointer' }}
+              >Send</button>
               <Paperclip size={18} color="#5f6368" />
               <MoreVertical size={18} color="#5f6368" style={{ marginLeft: 'auto' }} />
             </div>

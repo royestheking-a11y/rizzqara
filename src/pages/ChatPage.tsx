@@ -14,6 +14,16 @@ const logo = '/rizqara.png';
 
 import { updateSEO } from '../utils/seo';
 
+interface ChatMessage {
+  sender: string;
+  time: string;
+  text: string;
+}
+
+interface ChatMessagesState {
+  [key: string]: ChatMessage[];
+}
+
 const ChatPage: React.FC = () => {
   const navigate = useNavigate();
   const authDataStr = localStorage.getItem('rizqara_auth');
@@ -34,7 +44,60 @@ const ChatPage: React.FC = () => {
     }
   }, [isLoggedIn, navigate]);
 
-  const [activeChat, setActiveChat] = useState(() => isAdmin ? 'John Doe' : '');
+  const [activeChat, setActiveChat] = useState(() => {
+    return localStorage.getItem('rizqara_chat_activeChat') || (isAdmin ? 'John Doe' : '');
+  });
+
+  const [inputMsg, setInputMsg] = useState('');
+
+  const [chatMessages, setChatMessages] = useState<ChatMessagesState>(() => {
+    const cached = localStorage.getItem('rizqara_chat_messages');
+    if (cached) {
+      try {
+        return JSON.parse(cached);
+      } catch (err) {
+        console.error('Error loading cached chat messages:', err);
+      }
+    }
+    // Default initial mock messages
+    return {
+      'John Doe': [
+        { sender: 'John Doe', time: '10:00 AM', text: "Hi there! I've been checking out the new Rizqara suite. The deep maroon theme is absolutely stunning. It feels very premium and professional." },
+        { sender: 'You', time: '10:05 AM', text: "Thanks! We've been working hard to ensure every detail matches the high standards of a world-class ecosystem. Every app is built to be 'same to same' in terms of quality." }
+      ],
+      'Alice Smith': [
+        { sender: 'Alice Smith', time: 'Yesterday', text: "The maroon theme looks great." },
+        { sender: 'You', time: 'Yesterday', text: "Thank you, Alice! Let me know if you have any feedback." }
+      ],
+      'Bob Wilson': [
+        { sender: 'Bob Wilson', time: '2 days ago', text: "Can we discuss the maps API?" },
+        { sender: 'You', time: '2 days ago', text: "Sure, let's schedule a call tomorrow." }
+      ]
+    };
+  });
+
+  // Sync to localStorage
+  React.useEffect(() => {
+    localStorage.setItem('rizqara_chat_activeChat', activeChat);
+  }, [activeChat]);
+
+  React.useEffect(() => {
+    localStorage.setItem('rizqara_chat_messages', JSON.stringify(chatMessages));
+  }, [chatMessages]);
+
+  const handleSendMessage = () => {
+    if (!inputMsg.trim() || !activeChat) return;
+    const newMsg = {
+      sender: 'You',
+      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      text: inputMsg.trim()
+    };
+    setChatMessages((prev: ChatMessagesState) => ({
+      ...prev,
+      [activeChat]: [...(prev[activeChat] || []), newMsg]
+    }));
+    setInputMsg('');
+  };
 
   const contacts = isAdmin ? [
     { name: 'John Doe', status: 'online', lastMsg: 'Hey! How is the search engine?' },
@@ -179,56 +242,82 @@ const ChatPage: React.FC = () => {
                   Today
                 </div>
 
-                <div style={{ display: 'flex', gap: '12px' }}>
-                  <div style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: '#dadce0', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    {activeChat[0]}
-                  </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <span style={{ fontWeight: '600', fontSize: '14px' }}>{activeChat}</span>
-                      <span style={{ fontSize: '12px', color: '#70757a' }}>10:00 AM</span>
+                {(chatMessages[activeChat] || []).map((msg: ChatMessage, index: number) => {
+                  const isYou = msg.sender === 'You';
+                  return (
+                    <div 
+                      key={index}
+                      style={{ 
+                        display: 'flex', 
+                        gap: '12px', 
+                        alignSelf: isYou ? 'flex-end' : 'flex-start',
+                        flexDirection: isYou ? 'row-reverse' : 'row'
+                      }}
+                    >
+                      <div style={{ 
+                        width: '32px', 
+                        height: '32px', 
+                        borderRadius: '50%', 
+                        backgroundColor: isYou ? 'var(--primary)' : '#dadce0', 
+                        flexShrink: 0, 
+                        display: 'flex', 
+                        alignItems: 'center', 
+                        justifyContent: 'center',
+                        color: isYou ? 'white' : 'black'
+                      }}>
+                        {isYou ? 'R' : activeChat[0]}
+                      </div>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', alignItems: isYou ? 'flex-end' : 'flex-start' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexDirection: isYou ? 'row' : 'row-reverse' }}>
+                          <span style={{ fontSize: '12px', color: '#70757a' }}>{msg.time}</span>
+                          <span style={{ fontWeight: '600', fontSize: '14px' }}>{msg.sender}</span>
+                        </div>
+                        <div style={{ 
+                          backgroundColor: isYou ? 'var(--primary)' : '#f1f3f4', 
+                          color: isYou ? 'white' : 'black', 
+                          padding: '10px 16px', 
+                          borderRadius: isYou ? '16px 16px 0 16px' : '0 16px 16px 16px', 
+                          fontSize: '14px', 
+                          maxWidth: '600px',
+                          wordBreak: 'break-word'
+                        }}>
+                          {msg.text}
+                        </div>
+                      </div>
                     </div>
-                    <div style={{ backgroundColor: '#f1f3f4', padding: '10px 16px', borderRadius: '0 16px 16px 16px', fontSize: '14px', maxWidth: '600px' }}>
-                      Hi there! I've been checking out the new Rizqara suite. The deep maroon theme is absolutely stunning. It feels very premium and professional.
-                    </div>
-                  </div>
-                </div>
-
-                <div style={{ display: 'flex', gap: '12px', alignSelf: 'flex-end', flexDirection: 'row-reverse' }}>
-                  <div style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: 'var(--primary)', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white' }}>
-                    R
-                  </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', alignItems: 'flex-end' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <span style={{ fontSize: '12px', color: '#70757a' }}>10:05 AM</span>
-                      <span style={{ fontWeight: '600', fontSize: '14px' }}>You</span>
-                    </div>
-                    <div style={{ backgroundColor: 'var(--primary)', color: 'white', padding: '10px 16px', borderRadius: '16px 16px 0 16px', fontSize: '14px', maxWidth: '600px' }}>
-                      Thanks! We've been working hard to ensure every detail matches the high standards of a world-class ecosystem. Every app is built to be "same to same" in terms of quality.
-                    </div>
-                  </div>
-                </div>
+                  );
+                })}
               </div>
 
               {/* Input Area */}
               <div style={{ padding: '0 24px 24px' }}>
-                <div style={{ 
-                  border: '1px solid #dadce0', borderRadius: '24px', padding: '8px 16px',
-                  display: 'flex', alignItems: 'center', gap: '12px', backgroundColor: 'white'
-                }}>
+                <form 
+                  onSubmit={(e) => { e.preventDefault(); handleSendMessage(); }}
+                  style={{ 
+                    border: '1px solid #dadce0', borderRadius: '24px', padding: '8px 16px',
+                    display: 'flex', alignItems: 'center', gap: '12px', backgroundColor: 'white'
+                  }}
+                >
                   <Plus size={20} color="#5f6368" />
                   <input 
                     type="text" 
                     placeholder={`Message ${activeChat}`} 
-                    style={{ flex: 1, border: 'none', padding: '10px', fontSize: '14px' }} 
+                    value={inputMsg}
+                    onChange={(e) => setInputMsg(e.target.value)}
+                    style={{ flex: 1, border: 'none', padding: '10px', fontSize: '14px', outline: 'none' }} 
                   />
-                  <div style={{ display: 'flex', gap: '12px' }}>
-                    <SmileIcon size={20} color="#5f6368" />
-                    <ImageIcon size={20} color="#5f6368" />
-                    <Paperclip size={20} color="#5f6368" />
-                    <Send size={20} color="var(--primary)" style={{ cursor: 'pointer' }} />
+                  <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+                    <SmileIcon size={20} color="#5f6368" style={{ cursor: 'pointer' }} />
+                    <ImageIcon size={20} color="#5f6368" style={{ cursor: 'pointer' }} />
+                    <Paperclip size={20} color="#5f6368" style={{ cursor: 'pointer' }} />
+                    <button 
+                      type="submit" 
+                      style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', display: 'flex', alignItems: 'center' }}
+                    >
+                      <Send size={20} color="var(--primary)" />
+                    </button>
                   </div>
-                </div>
+                </form>
               </div>
             </>
           ) : (

@@ -64,6 +64,22 @@ export interface KnowledgeGraph {
 // WEB SEARCH DATA
 // ----------------------------------------------------
 export const searchItems: SearchResult[] = [
+  // Rizqara Search Engine
+  {
+    id: "rizqara-search-engine",
+    title: "Rizqara Search | Privacy-First Ecosystem Search Engine",
+    url: "https://search.rizqara.tech",
+    breadcrumb: "https://search.rizqara.tech",
+    category: "Search",
+    keywords: ["rizqara search", "search engine", "rizqara search engine", "search.rizqara.tech", "privacy search", "royestheking", "search engine for rizqara"],
+    desc: "Welcome to Rizqara Search (search.rizqara.tech) — the custom, privacy-centric search engine engineered for the Rizqara Group ecosystem. Search all 12 conglomerate divisions, explore real-time RSS news feeds, interact with the local Pengu AI assistant, and bookmark key resources with zero trackers or cookies.",
+    sitelinks: [
+      { title: "Search Settings", url: "https://search.rizqara.tech/settings", desc: "Customize language presets, SafeSearch, and clear bookmark caches." },
+      { title: "Pengu AI Assistant", url: "https://search.rizqara.tech/chat", desc: "Start a multi-turn, local sandboxed AI conversation with Pengu AI." },
+      { title: "Rizqara Group", url: "https://search.rizqara.tech/?q=Rizqara+Group", desc: "Search and learn more about our multi-division technology conglomerate." },
+      { title: "System Developer", url: "https://search.rizqara.tech/?q=Aurangzeb+Sunny", desc: "Explore details of Rizqara's founder Aurangzeb Sunny and the IT division." }
+    ]
+  },
   // Rizqara Group
   {
     id: "rizqara-group",
@@ -72,12 +88,13 @@ export const searchItems: SearchResult[] = [
     breadcrumb: "https://www.facebook.com > rizqaragroup",
     category: "Group",
     keywords: ["rizqara", "group", "rizqara group", "parent company", "conglomerate", "corporation"],
-    desc: "Rizqara Group is a leading multinational conglomerate managing diverse portfolios across technology (Rizqara Tech), e-commerce (Rizqara Shop), education (Rizqara Global Education), hospitality (Rizqara Restaurant), media (Rizqara Times), and social welfare (Rizqara Foundation). We innovate to solve modern challenges and deliver peak value.",
+    desc: "Rizqara Group is a leading multinational conglomerate managing diverse portfolios across technology (Rizqara Tech), e-commerce (Rizqara Shop), education (Rizqara Global Education), hospitality (Rizqara Restaurant), healthcare (Rizqara Healthcare), media (Rizqara Times), and social welfare (Rizqara Foundation). We innovate to solve modern challenges and deliver peak value.",
     sitelinks: [
       { title: "Rizqara Tech", url: "https://www.rizqara.tech/", desc: "Custom software solutions and digital products." },
       { title: "Rizqara Shop", url: "https://www.rizqarashop.me/", desc: "Shop premium merchandise, clothing, and gadgets." },
       { title: "Global Education", url: "https://rizqaraglobaleducation.vercel.app/", desc: "Comprehensive university admissions consultant." },
       { title: "Restaurant", url: "https://rizqararestaurant.vercel.app/", desc: "Fine dining, gourmet delicacies, and catering services." },
+      { title: "Rizqara Healthcare", url: "https://www.facebook.com/rizqarahealthcare/", desc: "Smart digital medical services, telehealth consultations, and patient care." },
       { title: "Science & Innovation", url: "https://rsiclub.vercel.app/", desc: "STEM activities, hands-on robotics workshops, and scientific research." },
       { title: "Rizqara Foundation", url: "https://www.facebook.com/rizqaragroup", desc: "Non-profit charitable organization focused on education and social welfare." },
       { title: "Rizqara Times", url: "https://www.rizqara.tech", desc: "Latest global updates, tech insights, and conglomerate news." }
@@ -848,6 +865,76 @@ export const imageResults: ImageResult[] = [
 // ----------------------------------------------------
 export const videoResults: VideoResult[] = [
   {
+    url: "https://www.youtube.com/watch?v=rdXmBFz_STw",
+    title: "From Tension to Solution in 30 Seconds | Pengu - Rizqara Tech",
+    duration: "0:30",
+    channel: "Rizqara Tech",
+    views: "12k views",
+    uploadedAt: "1 month ago",
+    thumbnail: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=480&h=270&fit=crop",
+    keywords: ["pengu", "tension", "solution", "rizqara tech", "automation"]
+  },
+  {
+    url: "https://www.youtube.com/watch?v=9FDiIJWGMng",
+    title: "Modern Rizqara Restaurant POS System | Billing, Kitchen & Inventory Management - Rizqara Tech",
+    duration: "10:15",
+    channel: "Rizqara Tech",
+    views: "8.5k views",
+    uploadedAt: "2 weeks ago",
+    thumbnail: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=480&h=270&fit=crop",
+    keywords: ["restaurant pos", "pos system", "billing", "inventory management", "rizqara restaurant", "rizqara tech"]
+  },
+  {
+    url: "https://www.youtube.com/watch?v=rlSnjt0tiCA&t=18s",
+    title: "Discover the Ultimate Gym & Fitness Expert App - Rizqara Tech",
+    duration: "5:40",
+    channel: "Rizqara Tech",
+    views: "3.1k views",
+    uploadedAt: "3 weeks ago",
+    thumbnail: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=480&h=270&fit=crop",
+    keywords: ["gym app", "fitness expert", "fitness app", "rizqara tech"]
+  },
+  {
+    url: "https://www.youtube.com/watch?v=0z2riTROk3I",
+    title: "Elevated CV Free CV Builder for Students & Freshers | Build Professional CV in Minutes - Rizqara Tech",
+    duration: "8:25",
+    channel: "Rizqara Tech",
+    views: "18k views",
+    uploadedAt: "2 months ago",
+    thumbnail: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=480&h=270&fit=crop",
+    keywords: ["elevatecv", "cv builder", "free cv builder", "resume builder", "freshers", "students"]
+  },
+  {
+    url: "https://www.youtube.com/watch?v=TftIIrSM3zM&t=1s",
+    title: "Get Project — Where Leads Turn Into Clients | The Future of Marketing Automation",
+    duration: "6:50",
+    channel: "Rizqara Tech",
+    views: "14k views",
+    uploadedAt: "1 month ago",
+    thumbnail: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=480&h=270&fit=crop",
+    keywords: ["get project", "crm", "lead generation", "marketing automation", "getprojects"]
+  },
+  {
+    url: "https://www.youtube.com/watch?v=oOvI05auveg",
+    title: "Modern Restaurant Website UI Design | Premium UI UX with Smooth Animations - Rizqara Tech",
+    duration: "12:35",
+    channel: "Rizqara Tech",
+    views: "9.2k views",
+    uploadedAt: "3 weeks ago",
+    thumbnail: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=480&h=270&fit=crop",
+    keywords: ["restaurant website", "ui design", "ui ux", "smooth animations", "restaurant ui"]
+  },
+  {
+    url: "https://www.youtube.com/watch?v=rdXmBFz_STw&t=19s",
+    title: "We Built an AI Agency to Apply to Jobs FOR Us 🤯 (Next.js & CrewAI) - Rizqara Tech",
+    duration: "15:45",
+    channel: "Rizqara Tech",
+    views: "35k views",
+    uploadedAt: "3 days ago",
+    thumbnail: "https://images.unsplash.com/photo-1677442136019-21780efad99a?w=480&h=270&fit=crop",
+    keywords: ["ai agency", "apply to jobs", "crewai", "nextjs", "automation", "rizqara tech", "job application"]
+  },
+  {
     url: "https://www.youtube.com/@rizqaratech",
     title: "Introducing Rizqara Tech: Automated Software & Client CRM systems",
     duration: "3:45",
@@ -998,16 +1085,34 @@ export const relatedSearches = [
 // KNOWLEDGE GRAPH CARD DETAILS
 // ----------------------------------------------------
 export const knowledgeGraphs: Record<string, KnowledgeGraph> = {
+  "search": {
+    title: "Rizqara Search",
+    subtitle: "Ecosystem Search Engine",
+    logo: "/rizqara.png",
+    desc: "Rizqara Search is the ultimate, privacy-first search hub designed to catalog, index, and explore the entire integrated network of the Rizqara Group, along with global web nodes, under total client-side sandbox execution.",
+    attributes: [
+      { label: "Industry", value: "Internet & AI Search Technology" },
+      { label: "Deployment", value: "https://search.rizqara.tech" },
+      { label: "Ecosystem Scope", value: "12 Core Conglomerate Divisions" },
+      { label: "Privacy Rating", value: "Grade A+ (No Trackers, Local Sandboxing)" },
+      { label: "Developer Group", value: "Rizqara Tech" }
+    ],
+    socials: [
+      { name: "Search Hub", url: "https://search.rizqara.tech" },
+      { name: "Parent Company", url: "https://www.rizqara.tech" },
+      { name: "Facebook Official", url: "https://www.facebook.com/rizqaratechology/" }
+    ]
+  },
   "rizqara": {
     title: "Rizqara Group",
     subtitle: "Multinational Conglomerate",
     logo: "/rizqara group.jpg",
-    desc: "Rizqara Group is a diversified multinational conglomerate managing high-growth operations in Software & IT, Online Shopping, Overseas Education Consultation, Premium Cafes, Digital News Outlets (Rizqara Times), Social Welfare Foundations (Rizqara Foundation), Science & Innovation Hubs (Rizqara Science and Innovation Club), and Digital Medical & Telehealth Services (Rizqara Healthcare). Known for its 'hybrid look' and modern approach to client-centric services.",
+    desc: "Rizqara Group is a premium, privacy-first digital technology conglomerate managing an integrated ecosystem of 12 core divisions and projects—including Rizqara Tech, Healthcare, Shop, Global Education, Restaurant, Science Club, Foundation, Times, POS & Solution, Extraction, Pengu AI, and Velvii Dating. Under founder Aurangzeb Sunny, all operations and registers remain sealed locally on your device to eliminate telemetry tracking while achieving ultra-fast performance.",
     attributes: [
       { label: "Founded", value: "2023" },
       { label: "Headquarters", value: "Dhaka, Bangladesh" },
       { label: "CEO & Founder", value: "Aurangzeb Sunny" },
-      { label: "Key Divisions", value: "Rizqara Tech, Rizqara Shop, Rizqara Global Education, Rizqara Restaurant, Rizqara Science and Innovation Club, Rizqara Foundation, Rizqara Times, Rizqara Healthcare" },
+      { label: "Key Divisions", value: "Rizqara Tech, Rizqara Healthcare, Rizqara Shop, Rizqara Global Education, Rizqara Restaurant, Rizqara Science & Innovation Club, Rizqara Foundation, Rizqara Times, Rizqara POS & Solution, Rizqara Extraction, Project Pengu & Pengu AI, Velvii Dating" },
       { label: "Parent Organization", value: "Rizqara Group Holdings" }
     ],
     socials: [
@@ -1128,6 +1233,21 @@ export const knowledgeGraphs: Record<string, KnowledgeGraph> = {
     ],
     socials: [
       { name: "Facebook", url: "https://www.facebook.com/rizqarafoundation" }
+    ]
+  },
+  "times": {
+    title: "Rizqara Times",
+    subtitle: "Media & News Division of Rizqara Group",
+    logo: "/rizqaratimes.jpg",
+    desc: "Rizqara Times is the premier media, journalism, and news division of Rizqara Group. It delivers up-to-the-minute global coverage specializing in tech advancements, economic trends, societal updates, and corporate developments across the Rizqara ecosystem.",
+    attributes: [
+      { label: "Parent Company", value: "Rizqara Group" },
+      { label: "Sector", value: "Media, Publishing & News" },
+      { label: "Coverage", value: "Global Technology, Business, & Conglomerate Updates" },
+      { label: "Status", value: "Active (Official Facebook Newsroom)" }
+    ],
+    socials: [
+      { name: "Facebook", url: "https://www.facebook.com/rizqaratimes" }
     ]
   },
   "voca": {

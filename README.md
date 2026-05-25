@@ -66,6 +66,17 @@ Rizqara employs a premium SPA SEO architecture:
 
 ---
 
+## 📱 Progressive Web App (PWA) & Offline Capabilities
+
+Rizqara is fully equipped with a modern PWA architecture to ensure that the site loads instantly, is installable, and functions completely offline even after a hard reload.
+
+*   **Service Worker Caching**: Leverages a robust cache-first strategy for static assets (CSS, JS, Webmanifest, Fonts, and Images) and a network-first with cache-fallback strategy for dynamic queries.
+*   **Offline SPA Shell**: The Service Worker intercepts navigation requests and serves the cached `/index.html` file when network connectivity is lost, preventing standard browser connection errors.
+*   **Persistent User Workspace**: Complete integration with local storage caching ensures that your active search queries, Rmail inbox (including composed, starred, and deleted emails), and Rizqara Chat thread histories are saved and persist seamlessly on page reloads.
+*   **Full PWA Compliance**: The `site.webmanifest` file provides complete standard support for standalone installation on mobile devices and desktops.
+
+---
+
 ## 💻 Developer Guide
 
 ### Prerequisites
