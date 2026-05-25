@@ -790,8 +790,16 @@ const SearchPage: React.FC = () => {
       setSearchTime(parseFloat((0.15 + Math.random() * 0.25).toFixed(2)));
       const filteredResults = getFilteredResults(q);
       setSearchCount(filteredResults.length);
+      
+      // Auto-scroll to top so the stats header (About X results) is immediately visible without manual scrolling
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
   }, [searchParams]);
+
+  // Auto-scroll to top when switching search tabs (All, Images, Videos, News)
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [activeTab]);
 
   // AI chat initialization effect
   useEffect(() => {
