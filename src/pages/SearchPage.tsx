@@ -947,12 +947,59 @@ const SearchPage: React.FC = () => {
     };
   }, [isListening]);
 
+  const preprocessUrlQuery = (q: string): string => {
+    let norm = q.toLowerCase().trim();
+    // Remove protocol and www.
+    norm = norm.replace(/^(https?:\/\/)?(www\.)?/, '');
+    // Remove trailing slashes and paths
+    norm = norm.split('/')[0];
+    
+    if (norm === 'rizqara.tech') return 'rizqara tech';
+    if (norm === 'search.rizqara.tech') return 'rizqara search';
+    if (norm === 'rizqarashop.me') return 'rizqara shop';
+    if (norm === 'rizqaraglobaleducation.vercel.app' || norm === 'rizqaraglobaledu') return 'rizqara global education';
+    if (norm === 'rizqararestaurant.vercel.app') return 'rizqara restaurant';
+    if (norm === 'rsiclub.vercel.app') return 'rizqara science club';
+    if (norm === 'voca.im' || norm === 'vocamessenger.com') return 'voca messenger';
+    if (norm === 'velvii.com') return 'velvii dating';
+    if (norm === 'jeevita.com') return 'jeevita';
+    if (norm === 'rizqara.com') return 'rizqara group';
+    
+    return q;
+  };
+
+  const getDirectNavigationUrl = (q: string): { url: string; label: string } | null => {
+    const raw = q.trim();
+    if (!raw) return null;
+    
+    // Check if it's already a URL or a domain name pattern (e.g. google.com, www.rizqara.tech)
+    const hasProtocol = /^(https?:\/\/)/i.test(raw);
+    const cleanDomain = raw.replace(/^(https?:\/\/)?(www\.)?/i, '');
+    const hasDomainPattern = /^([a-z0-9]+(-[a-z0-9]+)*\.)+[a-z]{2,}/i.test(cleanDomain);
+    
+    if (hasProtocol || hasDomainPattern || raw.toLowerCase().startsWith('www.')) {
+      let finalUrl = raw;
+      if (!hasProtocol) {
+        finalUrl = 'https://' + raw;
+      }
+      
+      // Clean label for presentation
+      let label = raw.replace(/^(https?:\/\/)?(www\.)?/i, '');
+      if (label.endsWith('/')) label = label.slice(0, -1);
+      
+      return { url: finalUrl, label: label };
+    }
+    
+    return null;
+  };
+
   // Filtering systems
   const getFilteredResults = (q: string) => {
-    const norm = q.toLowerCase().trim();
+    const preprocessed = preprocessUrlQuery(q);
+    const norm = preprocessed.toLowerCase().trim();
     if (!norm) return searchItems;
     
-    // If query is exactly 'rizqara', let's show group first, followed by others
+    // If query matches group keyword, let's show group first, followed by others
     if (norm === 'rizqara') {
       return [...searchItems].sort((a, b) => {
         const aGroup = a.title.toLowerCase().includes('group');
@@ -1314,7 +1361,8 @@ const SearchPage: React.FC = () => {
   };
 
   const getKnowledgeGraph = (q: string): KnowledgeGraph | null => {
-    const norm = q.toLowerCase().trim();
+    const preprocessed = preprocessUrlQuery(q);
+    const norm = preprocessed.toLowerCase().trim();
     if (!norm) return null;
 
     if (norm.includes('jeevita') || norm.includes('prescription reader') || norm.includes('prescription reading')) {
@@ -1725,6 +1773,67 @@ const SearchPage: React.FC = () => {
                   <span>About {searchCount} results ({searchTime} seconds)</span>
                   {isLiveSearching && <span className="live-pulse">Live</span>}
                 </div>
+
+                {/* Direct URL Navigation Box */}
+                {(() => {
+                  const directNav = getDirectNavigationUrl(searchQuery);
+                  return directNav ? (
+                    <div style={{
+                      background: 'rgba(26, 115, 232, 0.05)',
+                      border: '1px solid rgba(26, 115, 232, 0.2)',
+                      borderRadius: '12px',
+                      padding: '16px 20px',
+                      marginBottom: '20px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      flexWrap: 'wrap',
+                      gap: '12px',
+                      backdropFilter: 'blur(8px)'
+                    }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                        <div style={{
+                          background: 'var(--primary)',
+                          color: 'white',
+                          borderRadius: '50%',
+                          width: '36px',
+                          height: '36px',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          flexShrink: 0
+                        }}>
+                          <Globe size={18} />
+                        </div>
+                        <div>
+                          <span style={{ fontSize: '12px', color: '#70757a', display: 'block', fontWeight: '500', marginBottom: '1px' }}>Direct Navigation</span>
+                          <span style={{ fontSize: '15px', fontWeight: '600', color: 'var(--primary)', wordBreak: 'break-all' }}>{directNav.label}</span>
+                        </div>
+                      </div>
+                      <a 
+                        href={directNav.url} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        style={{
+                          background: 'var(--primary)',
+                          color: 'white',
+                          padding: '8px 16px',
+                          borderRadius: '20px',
+                          fontSize: '13px',
+                          fontWeight: '600',
+                          textDecoration: 'none',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '6px',
+                          boxShadow: '0 2px 6px rgba(26, 115, 232, 0.25)',
+                          cursor: 'pointer'
+                        }}
+                      >
+                        Go to Website <ArrowRight size={14} />
+                      </a>
+                    </div>
+                  ) : null;
+                })()}
 
                 {/* Did You Mean */}
                 {(() => {
