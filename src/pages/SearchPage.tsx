@@ -813,17 +813,180 @@ const SearchPage: React.FC = () => {
   // Premium SEO updates
   useEffect(() => {
     if (isSearched && searchQuery) {
-      updateSEO(
-        `${searchQuery} - Rizqara Search`,
-        `Lightning-fast privacy-focused search results for ${searchQuery} on Rizqara.`
+      // Get filtered search results based on user query
+      const matchedResults = getFilteredResults(searchQuery);
+      
+      // Look for a highly relevant match (e.g. title or keywords contain the query)
+      const queryNorm = searchQuery.toLowerCase().trim();
+      const productMatch = matchedResults.find(item => 
+        item.title.toLowerCase().includes(queryNorm) ||
+        item.keywords.some(k => k.toLowerCase().includes(queryNorm)) ||
+        item.id.toLowerCase().includes(queryNorm)
       );
+
+      if (productMatch) {
+        // If a specific Rizqara product/service was searched, represent it dynamically!
+        const imageUrl = productMatch.url.startsWith('http') && !productMatch.url.includes('facebook') && !productMatch.url.includes('linkedin') && !productMatch.url.includes('github')
+          ? `https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&h=400&fit=crop`
+          : window.location.origin + getItemLogo(productMatch);
+
+        const absoluteUrl = `${window.location.origin}/?q=${encodeURIComponent(searchQuery)}`;
+
+        // Construct high-fidelity Product or SoftwareApplication Schema
+        const isApp = productMatch.category.toLowerCase() === 'tech';
+        const productSchema = {
+          "@context": "https://schema.org",
+          "@type": isApp ? "SoftwareApplication" : "Product",
+          "name": productMatch.title.split('|')[0].trim(),
+          "description": productMatch.desc,
+          "applicationCategory": isApp ? "BusinessApplication" : undefined,
+          "operatingSystem": isApp ? "All" : undefined,
+          "url": productMatch.url,
+          "brand": {
+            "@type": "Brand",
+            "name": "Rizqara Group"
+          },
+          "offers": {
+            "@type": "Offer",
+            "price": "0.00",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          }
+        };
+
+        updateSEO({
+          title: `${productMatch.title.split('|')[0].trim()} - Rizqara Search`,
+          desc: productMatch.desc,
+          keywords: [
+            ...productMatch.keywords,
+            "rizqara", "rizqara search", "privacy search engine",
+            searchQuery, `${searchQuery} on rizqara`
+          ],
+          image: imageUrl,
+          url: absoluteUrl,
+          type: "product",
+          schema: productSchema
+        });
+      } else {
+        // General search query (dynamic, representing search action)
+        const absoluteUrl = `${window.location.origin}/?q=${encodeURIComponent(searchQuery)}`;
+        
+        // Find best images from imageResults that match the query
+        const matchedImages = getFilteredImages(searchQuery);
+        const imageUrl = matchedImages.length > 0 
+          ? (matchedImages[0].url.startsWith('http') ? matchedImages[0].url : window.location.origin + matchedImages[0].url)
+          : `${window.location.origin}/logo.png`;
+
+        const searchResultsSchema = {
+          "@context": "https://schema.org",
+          "@type": "SearchResultsPage",
+          "name": `Search results for "${searchQuery}" - Rizqara Search`,
+          "url": absoluteUrl,
+          "description": `Browse secure, tracker-free search results for "${searchQuery}" in the Rizqara ecosystem.`,
+          "mainEntity": {
+            "@type": "ItemList",
+            "itemListElement": matchedResults.slice(0, 5).map((res, index) => ({
+              "@type": "ListItem",
+              "position": index + 1,
+              "url": res.url,
+              "name": res.title,
+              "description": res.desc
+            }))
+          }
+        };
+
+        updateSEO({
+          title: `${searchQuery} - Rizqara Search`,
+          desc: `Secure, lightning-fast, and tracker-free query results for "${searchQuery}" on the Rizqara search engine.`,
+          keywords: [
+            searchQuery, "rizqara search", "secure search", "privacy search",
+            "search results", `${searchQuery} search`, "tracker-free search"
+          ],
+          image: imageUrl,
+          url: absoluteUrl,
+          type: "website",
+          schema: searchResultsSchema
+        });
+      }
     } else {
-      updateSEO(
-        "Rizqara",
-        "Rizqara is a premium, privacy-focused search engine and comprehensive digital ecosystem delivering lightning-fast query results, secure communication, and smart planning tools."
-      );
+      // Home page: optimize with best-ranking terms and represent ALL major Rizqara products
+      const homepageTitle = "Rizqara | Privacy-First Ecosystem & Search Engine";
+      const homepageDesc = "Welcome to Rizqara Search — the premium, tracker-free digital hub & privacy-first search engine. Discover Rizqara Tech, Rizqara Shop, Global Education, Voca Messenger, Velvii Dating, Pengu AI, and our dynamic conglomerate ecosystem.";
+      
+      // Best-ranking high-traffic keywords representing ALL Rizqara products
+      const allProductKeywords = [
+        "rizqara", "rizqara search", "rizqara group", "rizqara tech", "rizqara shop", 
+        "voca messenger", "velvii dating", "pengu ai", "elevatecv", "quakeshield", 
+        "jeevita healthcare", "admission bondu", "zero code academy", "getprojects crm", 
+        "rizqara global education", "rizqara restaurant", "rizqara times", "rizqara foundation", 
+        "privacy search engine", "tracker free search", "secure web browser", "aurangzeb sunny",
+        "royestheking", "bangladesh tech startup", "software automation bots", "ai client manager"
+      ];
+
+      const absoluteUrl = window.location.origin + "/";
+      const homepageImageUrl = absoluteUrl + "logo.png";
+
+      // Comprehensive organization, web site, and product list schema
+      const homepageSchema = {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": `${absoluteUrl}#website`,
+            "url": absoluteUrl,
+            "name": "Rizqara Search",
+            "description": homepageDesc,
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": `${absoluteUrl}?q={search_term_string}`
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": `${absoluteUrl}#organization`,
+            "name": "Rizqara Group",
+            "url": "https://www.facebook.com/rizqaragroup",
+            "logo": homepageImageUrl,
+            "sameAs": [
+              "https://www.facebook.com/rizqaratechology/",
+              "https://www.linkedin.com/company/rizqara-tech",
+              "https://www.youtube.com/@rizqaratech",
+              "https://www.instagram.com/rizqaratech/",
+              "https://github.com/royestheking-a11y"
+            ],
+            "description": "Rizqara Group is a leading multinational conglomerate managing diverse portfolios across technology, e-commerce, education, hospitality, healthcare, media, and social welfare."
+          },
+          {
+            "@type": "ItemList",
+            "@id": `${absoluteUrl}#product-list`,
+            "name": "Rizqara Ecosystem Products",
+            "numberOfItems": searchItems.length,
+            "itemListElement": searchItems.slice(0, 10).map((prod, index) => ({
+              "@type": "ListItem",
+              "position": index + 1,
+              "url": prod.url,
+              "name": prod.title.split('|')[0].trim(),
+              "description": prod.desc
+            }))
+          }
+        ]
+      };
+
+      updateSEO({
+        title: homepageTitle,
+        desc: homepageDesc,
+        keywords: allProductKeywords,
+        image: homepageImageUrl,
+        url: absoluteUrl,
+        type: "website",
+        schema: homepageSchema
+      });
     }
-  }, [isSearched, searchQuery]);
+  }, [isSearched, searchQuery, currentLanguage]);
 
   // Suggestions vocabulary
   const allSuggestions = [
